@@ -90,11 +90,10 @@ function toArrayBuffer(data: unknown): ArrayBuffer | null {
   return null;
 }
 
-export function usePeer(initialTargetCode: string | null) {
-  const [activeTargetCode, setActiveTargetCode] = useState<string | null>(initialTargetCode);
-  const [status, setStatus] = useState<PeerStatus>(
-    initialTargetCode ? "connecting" : "waiting"
-  );
+export function usePeer() {
+  const [activeTargetCode, setActiveTargetCode] = useState<string | null>(null);
+  const [incomingPeerCode, setIncomingPeerCode] = useState<string | null>(null);
+  const [status, setStatus] = useState<PeerStatus>("waiting");
   const [channelReady, setChannelReady] = useState(false);
   const [peerId, setPeerId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -104,9 +103,7 @@ export function usePeer(initialTargetCode: string | null) {
   const peerRef = useRef<Peer | null>(null);
   const activeConnRef = useRef<DataConnection | null>(null);
   const pendingConnRef = useRef<DataConnection | null>(null);
-  const targetPeerIdRef = useRef<string | null>(
-    initialTargetCode ? codeToPeerId(initialTargetCode) : null
-  );
+  const targetPeerIdRef = useRef<string | null>(null);
   const unavailableRetriedRef = useRef(false);
   const acceptedRef = useRef(false);
   const hostApprovedRef = useRef(false);
@@ -359,6 +356,7 @@ export function usePeer(initialTargetCode: string | null) {
       conn.on("close", () => {
         if (pendingConnRef.current === conn) {
           pendingConnRef.current = null;
+          setIncomingPeerCode(null);
           setChannelReady(false);
           setStatus("waiting");
           return;
@@ -369,6 +367,7 @@ export function usePeer(initialTargetCode: string | null) {
           const wasAccepted = acceptedRef.current;
           acceptedRef.current = false;
           hostApprovedRef.current = false;
+          setIncomingPeerCode(null);
           setChannelReady(false);
           sendQueueRef.current = [];
           isSendingRef.current = false;
@@ -443,18 +442,13 @@ export function usePeer(initialTargetCode: string | null) {
     [clearTimers, wireConnectionEvents]
   );
 
-  // Sync URL prop changes (e.g. direct navigation to /?to=CODE or /CODE)
-  useEffect(() => {
-    setActiveTargetCode(initialTargetCode);
-    targetPeerIdRef.current = initialTargetCode ? codeToPeerId(initialTargetCode) : null;
-  }, [initialTargetCode]);
-
   useEffect(() => {
     let cancelled = false;
     let idRetries = 0;
 
     clearTimers();
     setPeerId(null);
+    setIncomingPeerCode(null);
     setChannelReady(false);
     setErrorMessage(null);
     const initialTarget = targetPeerIdRef.current;
@@ -530,6 +524,7 @@ export function usePeer(initialTargetCode: string | null) {
         }
 
         pendingConnRef.current = conn;
+        setIncomingPeerCode(peerIdToCode(conn.peer));
         setChannelReady(conn.open);
         wireConnectionEvents(conn, "host");
         setStatus("request");
@@ -684,6 +679,7 @@ export function usePeer(initialTargetCode: string | null) {
     const conn = pendingConnRef.current;
     pendingConnRef.current = null;
     hostApprovedRef.current = false;
+    setIncomingPeerCode(null);
     setChannelReady(false);
     setStatus("waiting");
 
@@ -875,6 +871,7 @@ export function usePeer(initialTargetCode: string | null) {
     unavailableRetriedRef.current = false;
     targetPeerIdRef.current = null;
     setActiveTargetCode(null);
+    setIncomingPeerCode(null);
     setErrorMessage(null);
     setChannelReady(false);
 
@@ -891,6 +888,7 @@ export function usePeer(initialTargetCode: string | null) {
     peerId,
     shareCode: peerIdToCode(peerId),
     activeTargetCode,
+    incomingPeerCode,
     errorMessage,
     transfers,
     connectToCode,

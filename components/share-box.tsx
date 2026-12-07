@@ -30,14 +30,17 @@ export function ShareBox() {
   const params = useParams<{ code?: string }>();
   const router = useRouter();
 
+  // If opened from a QR scan (/?id=CODE) or legacy /CODE link, pre-fill Enter ID tab WITHOUT auto-sending a request
   const rawPathCode = typeof params?.code === "string" ? params.code : null;
-  const urlTargetCode = rawPathCode || searchParams.get("to");
+  const prefillCode =
+    searchParams.get("id") || searchParams.get("to") || rawPathCode;
 
   const {
     status,
     channelReady,
     shareCode,
     activeTargetCode,
+    incomingPeerCode,
     errorMessage,
     transfers,
     connectToCode,
@@ -47,7 +50,7 @@ export function ShareBox() {
     clearCompletedTransfers,
     disconnect,
     resetSession,
-  } = usePeer(urlTargetCode);
+  } = usePeer();
 
   const handleJoinCode = (code: string) => {
     connectToCode(code);
@@ -55,7 +58,7 @@ export function ShareBox() {
 
   const handleNewSession = () => {
     resetSession();
-    if (urlTargetCode) {
+    if (prefillCode) {
       router.replace("/");
     }
   };
@@ -68,9 +71,9 @@ export function ShareBox() {
     }
   };
 
-  const activeSessionLabel = activeTargetCode
+  const connectedPeerLabel = activeTargetCode
     ? normalizeDisplayCode(activeTargetCode)
-    : shareCode;
+    : incomingPeerCode ?? shareCode;
 
   return (
     <>
@@ -79,7 +82,11 @@ export function ShareBox() {
         <Card className="w-full gap-0 bg-secondary-background py-0">
           <CardContent className="p-6">
             {(status === "waiting" || status === "request") && (
-              <QrPanel shareCode={shareCode} onJoinCode={handleJoinCode} />
+              <QrPanel
+                shareCode={shareCode}
+                initialJoinCode={prefillCode}
+                onJoinCode={handleJoinCode}
+              />
             )}
 
             {status === "connecting" && (
@@ -89,13 +96,13 @@ export function ShareBox() {
                   <div className="space-y-1.5">
                     <h2 className="text-xl font-heading">
                       {channelReady
-                        ? "Waiting for approval..."
-                        : `Connecting to ${normalizeDisplayCode(activeTargetCode)}...`}
+                        ? `Waiting for ${normalizeDisplayCode(activeTargetCode)} to allow...`
+                        : `Reaching ${normalizeDisplayCode(activeTargetCode)}...`}
                     </h2>
                     <p className="text-sm text-foreground/75">
                       {channelReady
-                        ? 'Look at the other device and tap "Accept" in the popup to start sharing files.'
-                        : "Reaching the other device across the network..."}
+                        ? `Ask your friend (${normalizeDisplayCode(activeTargetCode)}) to tap "Allow" on their screen.`
+                        : "Sending connection request..."}
                     </p>
                   </div>
                 ) : (
@@ -109,7 +116,7 @@ export function ShareBox() {
                   </div>
                 )}
                 <div className="w-full rounded-base border-2 border-border bg-[#fbd24c] px-4 py-3 text-center text-sm font-heading text-foreground">
-                  ⏳ Establishing peer-to-peer connection...
+                  ⏳ Waiting for permission from other device...
                 </div>
                 <Button
                   variant="neutral"
@@ -125,10 +132,10 @@ export function ShareBox() {
               <div className="flex flex-col gap-4">
                 <div className="rounded-base border-2 border-border bg-secondary-background px-4 py-3 shadow-shadow">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground/55">
-                    Active session ID
+                    Connected peer ID
                   </p>
                   <p className="mt-0.5 font-mono text-2xl font-extrabold tracking-[0.22em] text-foreground">
-                    {activeSessionLabel ?? "ACTIVE"}
+                    {connectedPeerLabel ?? "ACTIVE"}
                   </p>
                 </div>
 
@@ -238,11 +245,20 @@ export function ShareBox() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Accept incoming connection?</DialogTitle>
+            <DialogTitle>
+              Allow connection
+              {incomingPeerCode ? ` from ${incomingPeerCode}` : ""}?
+            </DialogTitle>
             <DialogDescription>
-              Another device scanned your QR code or entered your Share ID (
-              <strong className="font-mono">{shareCode}</strong>). Tap{" "}
-              <strong>Accept</strong> to start sharing files.
+              {incomingPeerCode ? (
+                <>
+                  Device <strong className="font-mono">{incomingPeerCode}</strong>{" "}
+                  wants permission to connect and send you files.
+                </>
+              ) : (
+                "Another device wants permission to connect and send you files."
+              )}{" "}
+              Tap <strong>Allow</strong> to connect.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-2">
@@ -255,7 +271,7 @@ export function ShareBox() {
               Decline
             </Button>
             <Button type="button" size="lg" onClick={acceptConnection}>
-              Accept
+              Allow
             </Button>
           </DialogFooter>
         </DialogContent>
