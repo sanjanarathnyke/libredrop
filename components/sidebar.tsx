@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeftRight } from "lucide-react";
 
 type NavSection = "sharing" | "transfers" | "faq";
 
@@ -17,9 +16,36 @@ const NAV_ITEMS: {
 
 export function LibreDropLogo() {
   return (
-    <a href="#sharing" className="inline-flex items-center gap-2">
-      <ArrowLeftRight className="size-5 shrink-0 stroke-[2.75] text-foreground" />
-      <span className="text-2xl font-heading tracking-tight text-foreground">
+    <a
+      href="#sharing"
+      className="group inline-flex items-center gap-2 focus:outline-none"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+        className="size-6 shrink-0 text-foreground"
+      >
+        <g className="animate-[arrow-left_1.6s_ease-in-out_infinite] motion-reduce:animate-none">
+          <path
+            d="M19 8H5M5 8L9 4M5 8L9 12"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+        <g className="animate-[arrow-right_1.6s_ease-in-out_infinite] motion-reduce:animate-none">
+          <path
+            d="M5 16H19M19 16L15 12M19 16L15 20"
+            stroke="#10b981"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      </svg>
+      <span className="bg-gradient-to-r from-foreground via-[#059669] to-foreground bg-[length:200%_auto] bg-clip-text text-2xl font-heading tracking-tight text-transparent animate-[logo-text-flow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
         LibreDrop
       </span>
     </a>

@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Footer() {
   return (
     <footer className="flex w-full flex-wrap items-center justify-between gap-4 border-t-2 border-border pt-6 text-xs text-foreground/75">
-      <span className="font-heading">LibreDrop · MIT License</span>
+      <span className="font-heading">&copy; 2026 LibreDrop · MIT License</span>
       <div className="flex flex-wrap items-center gap-5">
         <Link
           href="/privacy"
