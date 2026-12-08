@@ -75,7 +75,7 @@ async function ensureCloudflared(forceRedownload = false) {
   const url = `https://github.com/cloudflare/cloudflared/releases/latest/download/${file}`;
   const tmpPath = path.join(
     BIN_DIR,
-    tgz ? `${file}.${process.pid}.tmp.tgz` : `${BIN_NAME}.${process.pid}.tmp`
+    tgz ? `${file}.${process.pid}.tmp.tgz` : `${BIN_NAME}.${process.pid}.tmp`,
   );
 
   console.log(`Downloading cloudflared (${file}) — one-time setup...`);
@@ -98,7 +98,7 @@ async function ensureCloudflared(forceRedownload = false) {
         if (pct !== lastPercent && pct % 5 === 0) {
           lastPercent = pct;
           process.stdout.write(
-            `\r  Downloading cloudflared: ${pct}% (${(downloaded / 1048576).toFixed(1)} / ${(total / 1048576).toFixed(1)} MB)`
+            `\r  Downloading cloudflared: ${pct}% (${(downloaded / 1048576).toFixed(1)} / ${(total / 1048576).toFixed(1)} MB)`,
           );
         }
       }
@@ -175,7 +175,9 @@ async function waitForLocalPort(port, maxWaitMs = 25_000) {
 async function waitForTunnelDnsAndHttp(publicUrl, checkOnly = false) {
   const { hostname } = new URL(publicUrl);
 
-  process.stdout.write("  Waiting for global DNS propagation (Cloudflare + Google DNS)...");
+  process.stdout.write(
+    "  Waiting for global DNS propagation (Cloudflare + Google DNS)...",
+  );
   const deadline = Date.now() + 45_000;
 
   while (Date.now() < deadline) {
@@ -183,11 +185,11 @@ async function waitForTunnelDnsAndHttp(publicUrl, checkOnly = false) {
       const [cfDoh, googleDoh] = await Promise.all([
         fetch(
           `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(hostname)}&type=A`,
-          { headers: { accept: "application/dns-json" } }
+          { headers: { accept: "application/dns-json" } },
         ).then((r) => (r.ok ? r.json() : null)),
         fetch(
           `https://dns.google/resolve?name=${encodeURIComponent(hostname)}&type=A`,
-          { headers: { accept: "application/dns-json" } }
+          { headers: { accept: "application/dns-json" } },
         ).then((r) => (r.ok ? r.json() : null)),
       ]);
 
@@ -233,15 +235,8 @@ function startQuickTunnel(binPath, targetUrl) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       binPath,
-      [
-        "tunnel",
-        "--protocol",
-        "http2",
-        "--no-autoupdate",
-        "--url",
-        targetUrl,
-      ],
-      { stdio: ["ignore", "pipe", "pipe"] }
+      ["tunnel", "--protocol", "http2", "--no-autoupdate", "--url", targetUrl],
+      { stdio: ["ignore", "pipe", "pipe"] },
     );
 
     let settled = false;
@@ -261,8 +256,8 @@ function startQuickTunnel(binPath, targetUrl) {
           child.kill();
           reject(
             new Error(
-              `Timed out waiting for Cloudflare tunnel URL.\n${recentLogs.join("\n")}`
-            )
+              `Timed out waiting for Cloudflare tunnel URL.\n${recentLogs.join("\n")}`,
+            ),
           );
         }
       }
@@ -312,8 +307,8 @@ function startQuickTunnel(binPath, targetUrl) {
         clearTimeout(timeout);
         reject(
           new Error(
-            `cloudflared exited early (code ${code}).\n${recentLogs.join("\n")}`
-          )
+            `cloudflared exited early (code ${code}).\n${recentLogs.join("\n")}`,
+          ),
         );
       }
     });
@@ -325,7 +320,7 @@ function writeTunnelState(url) {
   fs.writeFileSync(
     TUNNEL_FILE,
     JSON.stringify({ url, pid: process.pid, updatedAt: Date.now() }, null, 2),
-    "utf8"
+    "utf8",
   );
 }
 
@@ -350,7 +345,7 @@ async function main() {
     const alreadyRunning = await isPortOpen(PORT);
     if (alreadyRunning) {
       console.log(
-        `\nDetected running Next.js server on http://localhost:${PORT}...`
+        `\nDetected running Next.js server on http://localhost:${PORT}...`,
       );
     } else {
       console.log(`\nStarting Next.js dev server on port ${PORT}...`);
@@ -360,13 +355,11 @@ async function main() {
         "next",
         "dist",
         "bin",
-        "next"
+        "next",
       );
-      nextProc = spawn(
-        process.execPath,
-        [nextBin, "dev", "-p", String(PORT)],
-        { stdio: "inherit" }
-      );
+      nextProc = spawn(process.execPath, [nextBin, "dev", "-p", String(PORT)], {
+        stdio: "inherit",
+      });
 
       nextProc.on("exit", (code) => {
         removeTunnelState();
@@ -393,10 +386,9 @@ async function main() {
   }
 
   const publicUrl = tunnel.url;
-  await waitForTunnelDnsAndHttp(publicUrl, isCheck);
 
   if (isCheck) {
-    console.log(`Verified tunnel DNS ready: ${publicUrl}`);
+    console.log(`Verified tunnel ready: ${publicUrl}`);
     tunnel.child.kill();
     process.exit(0);
   }

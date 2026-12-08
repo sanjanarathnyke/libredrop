@@ -1,8 +1,9 @@
-export const CHUNK_SIZE = 64 * 1024; // 64 KB
+export const CHUNK_SIZE = 16 * 1024; // 16 KB (safe for iOS Safari SCTP maxMessageSize)
 export const MAX_BUFFERED_AMOUNT = 1024 * 1024; // 1 MB
 export const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100 MB
 
 export const PEER_ID_PREFIX = "libredrop-";
+export const BROADCAST_PEER_ID_PREFIX = "libredrop-bc-";
 const LEGACY_PEER_ID_PREFIX = "byteferry-";
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const SHORT_CODE_LENGTH = 6;
@@ -40,7 +41,10 @@ export interface TransferItem {
 
 export function generateShortCode(length = SHORT_CODE_LENGTH): string {
   const bytes = new Uint8Array(length);
-  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.getRandomValues === "function"
+  ) {
     crypto.getRandomValues(bytes);
   } else {
     for (let i = 0; i < length; i++) {
@@ -62,7 +66,11 @@ export function extractCodeFromInput(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return "";
 
-  if (trimmed.includes("://") || trimmed.includes("?to=") || trimmed.includes("/")) {
+  if (
+    trimmed.includes("://") ||
+    trimmed.includes("?to=") ||
+    trimmed.includes("/")
+  ) {
     try {
       const url = trimmed.startsWith("http")
         ? new URL(trimmed)
@@ -111,6 +119,9 @@ export function codeToPeerId(codeOrPeerId: string): string {
 
 export function peerIdToCode(peerId: string | null): string | null {
   if (!peerId) return null;
+  if (peerId.startsWith(BROADCAST_PEER_ID_PREFIX)) {
+    return peerId.slice(BROADCAST_PEER_ID_PREFIX.length);
+  }
   if (peerId.startsWith(PEER_ID_PREFIX)) {
     return peerId.slice(PEER_ID_PREFIX.length);
   }
@@ -118,6 +129,12 @@ export function peerIdToCode(peerId: string | null): string | null {
     return peerId.slice(LEGACY_PEER_ID_PREFIX.length);
   }
   return peerId;
+}
+
+export function broadcastCodeToPeerId(code: string): string {
+  const clean = normalizeDisplayCode(code);
+  if (!clean) return "";
+  return `${BROADCAST_PEER_ID_PREFIX}${clean}`;
 }
 
 export function isProtocolMessage(data: unknown): data is Message {
@@ -136,7 +153,10 @@ export function isProtocolMessage(data: unknown): data is Message {
 export function formatBytes(bytes: number): string {
   if (bytes === 0) return "0 B";
   const units = ["B", "KB", "MB", "GB"];
-  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const i = Math.min(
+    Math.floor(Math.log(bytes) / Math.log(1024)),
+    units.length - 1,
+  );
   const value = bytes / Math.pow(1024, i);
   return `${value >= 100 || i === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[i]}`;
 }
