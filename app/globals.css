@@ -63,6 +63,14 @@
       transform: translateX(3px);
     }
   }
+  @keyframes logo-color-pulse {
+    0%, 100% {
+      color: #059669;
+    }
+    50% {
+      color: #10b981;
+    }
+  }
   @keyframes logo-text-flow {
     0% {
       background-position: 0% 50%;
