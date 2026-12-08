@@ -16,7 +16,12 @@ export default function TermsPage() {
           <span className="flex size-9 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow">
             <ArrowLeftRight className="size-5 stroke-[2.5]" />
           </span>
-          <h1 className="text-2xl font-heading">Terms of Use</h1>
+          <div>
+            <h1 className="text-2xl font-heading">Terms of Use</h1>
+            <p className="text-xs text-foreground/65">
+              Last updated: December 8, 2026
+            </p>
+          </div>
         </div>
         <Link
           href="/"
@@ -37,22 +42,23 @@ export default function TermsPage() {
             >
               https://v0-libredrop-site.vercel.app/
             </a>
-            ) in both 1-to-1 File sharing and Broadcast mode. Do not use the
-            service to transfer unlawful, harmful, or infringing content.
+            ) in both 1-to-1 File sharing and Broadcast mode. Do not transfer
+            unlawful, harmful, infringing, or malicious content.
           </p>
           <p>
-            <strong>No warranty.</strong> LibreDrop is provided &ldquo;as
-            is&rdquo; without warranties of any kind. Transfers depend on
-            browser support and network conditions, and may be interrupted if
-            either page is closed.
+            <strong>Protect yourself.</strong> Files are not scanned. Only
+            allow connections and accept downloads from people you trust.
           </p>
           <p>
-            <strong>Limits &amp; permissions.</strong> Individual files are
-            limited to 100 MB. Only allow connections from devices and IDs you
-            trust.
+            <strong>Limits &amp; warranty.</strong> Individual files are limited
+            to 100 MB. LibreDrop is provided &ldquo;as is&rdquo; without
+            warranties; transfers depend on browser and network conditions and
+            stop if either page is closed.
           </p>
           <p>
-            <strong>License.</strong> LibreDrop is open-source software
+            <strong>Liability &amp; license.</strong> To the extent allowed by
+            law, LibreDrop and its maintainers are not liable for lost data,
+            failed transfers, or user-shared content. LibreDrop source code is
             released under the MIT License.
           </p>
         </CardContent>
