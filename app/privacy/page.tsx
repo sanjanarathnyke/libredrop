@@ -16,7 +16,12 @@ export default function PrivacyPage() {
           <span className="flex size-9 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground shadow-shadow">
             <ArrowLeftRight className="size-5 stroke-[2.5]" />
           </span>
-          <h1 className="text-2xl font-heading">Privacy Policy</h1>
+          <div>
+            <h1 className="text-2xl font-heading">Privacy Policy</h1>
+            <p className="text-xs text-foreground/65">
+              Last updated: December 8, 2026
+            </p>
+          </div>
         </div>
         <Link
           href="/"
@@ -29,38 +34,40 @@ export default function PrivacyPage() {
       <Card className="bg-secondary-background">
         <CardContent className="space-y-4 p-6 text-sm leading-relaxed">
           <p>
-            <strong>No accounts, no file storage.</strong> LibreDrop (hosted at{" "}
+            <strong>No accounts, no storage.</strong> LibreDrop (
             <a
               href="https://v0-libredrop-site.vercel.app/"
               className="underline underline-offset-4"
             >
               https://v0-libredrop-site.vercel.app/
             </a>
-            ) does not require registration and does not store your files on any
-            server. Files are transferred directly between connected browsers
-            using WebRTC in both 1-to-1 File sharing and Broadcast mode.
+            ) does not use cookies, accounts, or databases. Files, file names,
+            and transfer history are never stored on any server — session IDs
+            exist only while the page is open.
           </p>
           <p>
-            <strong>No IP address collection by the site.</strong> LibreDrop
-            itself does not log, store, or transmit your IP address to any
-            database or tracking service.
+            <strong>Direct WebRTC &amp; encryption.</strong> Files transfer
+            directly between browsers in both 1-to-1 File sharing and Broadcast
+            mode, encrypted in transit using WebRTC DTLS. When a direct
+            connection is blocked by a firewall, a TURN relay forwards the
+            DTLS-encrypted chunks in real time without storing them.
           </p>
           <p>
-            <strong>Signaling &amp; WebRTC pairing.</strong> To establish a
-            peer-to-peer connection, the PeerJS signaling server handles
-            temporary 6-character session IDs and WebRTC handshake metadata
-            needed to pair devices.
+            <strong>IP addresses &amp; third-party services.</strong> LibreDrop
+            itself does not log or store IP addresses. However, Vercel
+            (hosting), the PeerJS signaling server, and STUN/TURN servers
+            process network metadata as part of pairing devices, and connected
+            peers may see each other&apos;s IP address over WebRTC.
           </p>
           <p>
-            <strong>Encrypted relays.</strong> When a direct peer-to-peer
-            connection cannot be established on restrictive networks, a TURN
-            relay server may carry the DTLS-encrypted WebRTC data between
-            devices in real time without storing files.
+            <strong>What peers see.</strong> You only connect after tapping{" "}
+            <strong>Allow</strong>. In Broadcast mode, the host and connected
+            receivers see the list of connected device IDs. Only share with
+            people you trust.
           </p>
           <p>
-            <strong>Future changes.</strong> If analytics, ads, or additional
-            third-party services are added in the future, this privacy policy
-            will be updated to describe what data they collect.
+            <strong>Changes.</strong> If analytics or other third-party services
+            are added later, this policy will be updated accordingly.
           </p>
         </CardContent>
       </Card>
