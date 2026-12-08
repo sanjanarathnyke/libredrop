@@ -1,231 +1,110 @@
-import {
-  ArrowLeftRight,
-  ArrowRight,
-  CheckCircle2,
-  ClipboardPaste,
-  Copy,
-  Laptop,
-  Radio,
-  Send,
-  Smartphone,
-  Users,
-} from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-
-const P2P_STEPS = [
-  {
-    step: "1",
-    title: "Open LibreDrop on both devices",
-    description:
-      "You and your friend each open LibreDrop. Every browser gets its own 6-character Share ID.",
-    Icon: Copy,
-    badgeClass: "bg-[#fbd24c]",
-  },
-  {
-    step: "2",
-    title: "Paste friend's ID & request",
-    description:
-      "Your friend copies their ID and sends it to you. Open the Enter ID tab, paste it, and tap Request connection.",
-    Icon: ClipboardPaste,
-    badgeClass: "bg-[#5bc0ff]",
-  },
-  {
-    step: "3",
-    title: "Friend taps Allow",
-    description:
-      "Your friend sees an incoming permission popup with your ID and taps Allow to unlock the session.",
-    Icon: CheckCircle2,
-    badgeClass: "bg-main",
-  },
-  {
-    step: "4",
-    title: "Send files directly",
-    description:
-      "Drop or select images, videos, or documents. Data streams peer-to-peer over WebRTC with zero server storage.",
-    Icon: Send,
-    badgeClass: "bg-[#c4b5fd]",
-  },
-];
-
-const BROADCAST_STEPS = [
-  {
-    step: "1",
-    title: "Open Broadcast & share your Broadcast ID",
-    description:
-      "Go to Broadcast in the sidebar. Copy your 6-character Broadcast ID (isolated from 1-to-1 Share IDs).",
-    Icon: Radio,
-    badgeClass: "bg-[#fbd24c]",
-  },
-  {
-    step: "2",
-    title: "Listeners join with your Broadcast ID",
-    description:
-      "Multiple friends open Broadcast -> Join Broadcast, paste your Broadcast ID, and tap Join broadcast.",
-    Icon: Users,
-    badgeClass: "bg-[#5bc0ff]",
-  },
-  {
-    step: "3",
-    title: "Allow each device",
-    description:
-      "Tap Allow on each incoming request. Both you and your listeners see the live Connected devices list.",
-    Icon: CheckCircle2,
-    badgeClass: "bg-main",
-  },
-  {
-    step: "4",
-    title: "Send to all at once",
-    description:
-      "Drop or select files in Send to all. Every approved listener receives the file in receive-only mode.",
-    Icon: Send,
-    badgeClass: "bg-[#c4b5fd]",
-  },
-];
 
 export function Guide() {
   return (
     <section id="guide" className="w-full scroll-mt-6 space-y-8">
       <div className="space-y-1">
         <h1 className="text-3xl font-heading tracking-tight sm:text-4xl">
-          How to share
+          Guide
         </h1>
         <p className="text-sm text-foreground/75">
-          Direct 1-to-1 peer-to-peer sharing and 1-to-many Broadcast mode.
+          Two ways to share — pick 1-to-1 File sharing or 1-to-Many Broadcast.
         </p>
       </div>
 
-      {/* Section 1: 1-to-1 P2P */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-heading">1. File sharing (1-to-1 P2P)</h2>
-
-        <Card className="w-full gap-0 bg-secondary-background py-0">
-          <CardContent className="p-5 sm:p-6">
-            <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <div className="flex w-full items-center gap-3 rounded-base border-2 border-border bg-background/70 p-3.5 sm:w-auto sm:flex-1">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground">
-                  <Laptop className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-heading uppercase tracking-wider text-foreground/65">
-                    Node A · Sender
-                  </p>
-                  <p className="truncate text-sm font-heading">
-                    Pastes Node B&apos;s ID &amp; sends
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2 rounded-full border-2 border-border bg-[#fbd24c] px-3.5 py-1.5 text-xs font-heading">
-                <ArrowLeftRight className="size-3.5" />
-                <span>WebRTC P2P</span>
-                <ArrowRight className="hidden size-3.5 sm:inline" />
-              </div>
-
-              <div className="flex w-full items-center gap-3 rounded-base border-2 border-border bg-background/70 p-3.5 sm:w-auto sm:flex-1">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-base border-2 border-border bg-[#5bc0ff] text-foreground">
-                  <Smartphone className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-heading uppercase tracking-wider text-foreground/65">
-                    Node B · Receiver
-                  </p>
-                  <p className="truncate text-sm font-heading">
-                    Taps Allow &amp; saves file
-                  </p>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {P2P_STEPS.map(({ step, title, description, Icon, badgeClass }) => (
-            <Card key={step} className="w-full gap-0 bg-secondary-background py-0">
-              <CardContent className="flex items-start gap-3.5 p-5">
-                <span
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-base border-2 border-border font-heading text-sm text-foreground ${badgeClass}`}
-                >
-                  <Icon className="size-4" />
-                </span>
-                <div className="min-w-0 space-y-1">
-                  <p className="text-sm font-heading leading-snug">
-                    {step}. {title}
-                  </p>
-                  <p className="text-xs leading-relaxed text-foreground/75">
-                    {description}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+      {/* 1. File sharing (1-to-1 P2P) */}
+      <Card className="w-full gap-0 overflow-hidden bg-secondary-background py-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border bg-main/25 px-5 py-3.5">
+          <h2 className="text-lg font-heading">1. File sharing (1-to-1 P2P)</h2>
+          <span className="rounded-full border-2 border-border bg-main px-3 py-0.5 text-xs font-heading">
+            Two-way transfer
+          </span>
         </div>
-      </div>
 
-      {/* Section 2: Broadcast (1-to-Many) */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-heading">2. Broadcast (1-to-Many)</h2>
+        <CardContent className="space-y-5 p-5 sm:p-6">
+          <div className="overflow-hidden rounded-base border-2 border-border bg-[#f8fffb] p-3 shadow-shadow">
+            <img
+              src="/p2p-share.svg"
+              alt="1-to-1 peer-to-peer file sharing diagram"
+              className="h-auto w-full object-contain"
+            />
+          </div>
 
-        <Card className="w-full gap-0 bg-secondary-background py-0">
-          <CardContent className="p-5 sm:p-6">
-            <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <div className="flex w-full items-center gap-3 rounded-base border-2 border-border bg-background/70 p-3.5 sm:w-auto sm:flex-1">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground">
-                  <Radio className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-heading uppercase tracking-wider text-foreground/65">
-                    Host · Broadcaster
-                  </p>
-                  <p className="truncate text-sm font-heading">
-                    Shares Broadcast ID &amp; sends to all
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2 rounded-full border-2 border-border bg-[#fbd24c] px-3.5 py-1.5 text-xs font-heading">
-                <ArrowRight className="size-3.5" />
-                <span>1-to-Many P2P</span>
-              </div>
-
-              <div className="flex w-full items-center gap-3 rounded-base border-2 border-border bg-background/70 p-3.5 sm:w-auto sm:flex-1">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-base border-2 border-border bg-[#c4b5fd] text-foreground">
-                  <Users className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-heading uppercase tracking-wider text-foreground/65">
-                    Listeners · Nodes 1..N
-                  </p>
-                  <p className="truncate text-sm font-heading">
-                    Join in receive-only mode
-                  </p>
-                </div>
-              </div>
+          <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">1. Open site</p>
+              <p className="mt-0.5 text-foreground/70">
+                Both devices get a 6-char ID.
+              </p>
             </div>
-          </CardContent>
-        </Card>
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">2. Paste ID</p>
+              <p className="mt-0.5 text-foreground/70">
+                Enter friend&apos;s ID &amp; request.
+              </p>
+            </div>
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">3. Tap Allow</p>
+              <p className="mt-0.5 text-foreground/70">
+                Friend approves the popup.
+              </p>
+            </div>
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">4. Drop &amp; send</p>
+              <p className="mt-0.5 text-foreground/70">
+                Direct WebRTC, no storage.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {BROADCAST_STEPS.map(({ step, title, description, Icon, badgeClass }) => (
-            <Card key={step} className="w-full gap-0 bg-secondary-background py-0">
-              <CardContent className="flex items-start gap-3.5 p-5">
-                <span
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-base border-2 border-border font-heading text-sm text-foreground ${badgeClass}`}
-                >
-                  <Icon className="size-4" />
-                </span>
-                <div className="min-w-0 space-y-1">
-                  <p className="text-sm font-heading leading-snug">
-                    {step}. {title}
-                  </p>
-                  <p className="text-xs leading-relaxed text-foreground/75">
-                    {description}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+      {/* 2. Broadcast (1-to-Many) */}
+      <Card className="w-full gap-0 overflow-hidden bg-secondary-background py-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border bg-[#fbd24c]/45 px-5 py-3.5">
+          <h2 className="text-lg font-heading">2. Broadcast (1-to-Many)</h2>
+          <span className="rounded-full border-2 border-border bg-[#fbd24c] px-3 py-0.5 text-xs font-heading">
+            Host to all listeners
+          </span>
         </div>
-      </div>
+
+        <CardContent className="space-y-5 p-5 sm:p-6">
+          <div className="overflow-hidden rounded-base border-2 border-border bg-[#f8fffb] p-3 shadow-shadow">
+            <img
+              src="/broadcast.svg"
+              alt="1-to-Many broadcast file sharing diagram"
+              className="h-auto w-full object-contain"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">1. Copy Broadcast ID</p>
+              <p className="mt-0.5 text-foreground/70">
+                Isolated from 1-to-1 IDs.
+              </p>
+            </div>
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">2. Friends join</p>
+              <p className="mt-0.5 text-foreground/70">
+                Paste ID in Join Broadcast.
+              </p>
+            </div>
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">3. Allow nodes</p>
+              <p className="mt-0.5 text-foreground/70">
+                All see Connected devices.
+              </p>
+            </div>
+            <div className="rounded-base border-2 border-border bg-background/60 p-3">
+              <p className="font-heading">4. Send to all</p>
+              <p className="mt-0.5 text-foreground/70">
+                Receive-only for listeners.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </section>
   );
 }

@@ -40,7 +40,7 @@ export function LibreDropLogo() {
           />
         </g>
       </svg>
-      <span className="bg-gradient-to-r from-foreground via-[#059669] to-foreground bg-[length:200%_auto] bg-clip-text text-2xl font-heading tracking-tight text-transparent animate-[logo-text-flow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
+      <span className="inline-block whitespace-nowrap bg-gradient-to-r from-foreground via-[#059669] to-foreground bg-[length:200%_auto] bg-clip-text [-webkit-background-clip:text] text-2xl font-heading tracking-tight text-transparent [-webkit-text-fill-color:transparent] animate-[logo-text-flow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
         LibreDrop
       </span>
     </Link>
@@ -93,16 +93,19 @@ export function MobileSectionNav({
   active?: NavSection;
 }) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border bg-secondary-background px-4 py-3 md:hidden">
+    <header className="flex flex-col gap-3 border-b-2 border-border bg-secondary-background px-4 py-3 md:hidden">
       <LibreDropLogo />
-      <nav aria-label="Mobile navigation" className="flex gap-1.5">
+      <nav
+        aria-label="Mobile navigation"
+        className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1"
+      >
         {NAV_ITEMS.map(({ id, href, label }) => {
           const isActive = active === id;
           return (
             <Link
               key={href}
               href={href}
-              className={`flex h-8 items-center rounded-base px-2.5 text-xs font-heading transition-all ${
+              className={`flex h-8 shrink-0 items-center whitespace-nowrap rounded-base px-2.5 text-xs font-heading transition-all ${
                 isActive
                   ? "border-2 border-border bg-main text-main-foreground shadow-[2px_2px_0px_0px_#000]"
                   : "border-2 border-transparent text-foreground/80"
