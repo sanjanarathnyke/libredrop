@@ -1,23 +1,17 @@
-"use client";
+import Link from "next/link";
 
-import { useState } from "react";
+export type NavSection = "sharing" | "guide" | "faq";
 
-type NavSection = "sharing" | "transfers" | "faq";
-
-const NAV_ITEMS: {
-  id: NavSection;
-  label: string;
-  href: string;
-}[] = [
-  { id: "sharing", label: "File sharing", href: "#sharing" },
-  { id: "transfers", label: "Transfers", href: "#transfers" },
-  { id: "faq", label: "FAQ", href: "#faq" },
+const NAV_ITEMS: { id: NavSection; href: string; label: string }[] = [
+  { id: "sharing", href: "/", label: "File sharing" },
+  { id: "guide", href: "/guide", label: "Guide" },
+  { id: "faq", href: "/faq", label: "FAQ" },
 ];
 
 export function LibreDropLogo() {
   return (
-    <a
-      href="#sharing"
+    <Link
+      href="/"
       className="group inline-flex items-center gap-2 focus:outline-none"
     >
       <svg
@@ -48,13 +42,11 @@ export function LibreDropLogo() {
       <span className="bg-gradient-to-r from-foreground via-[#059669] to-foreground bg-[length:200%_auto] bg-clip-text text-2xl font-heading tracking-tight text-transparent animate-[logo-text-flow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
         LibreDrop
       </span>
-    </a>
+    </Link>
   );
 }
 
-export function Sidebar() {
-  const [active, setActive] = useState<NavSection>("sharing");
-
+export function Sidebar({ active = "sharing" }: { active?: NavSection }) {
   return (
     <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:w-56 md:shrink-0 md:flex-col md:border-r-2 md:border-border md:bg-secondary-background md:px-4 md:py-6">
       <div className="px-2 pb-7">
@@ -62,13 +54,12 @@ export function Sidebar() {
       </div>
 
       <nav aria-label="Main navigation" className="flex flex-col gap-2">
-        {NAV_ITEMS.map(({ id, label, href }) => {
+        {NAV_ITEMS.map(({ id, href, label }) => {
           const isActive = active === id;
           return (
-            <a
-              key={id}
+            <Link
+              key={href}
               href={href}
-              onClick={() => setActive(id)}
               className={`flex h-11 items-center rounded-base px-4 text-sm font-heading transition-all ${
                 isActive
                   ? "border-2 border-border bg-main text-main-foreground shadow-shadow"
@@ -76,7 +67,7 @@ export function Sidebar() {
               }`}
             >
               {label}
-            </a>
+            </Link>
           );
         })}
       </nav>
@@ -95,20 +86,21 @@ export function Sidebar() {
   );
 }
 
-export function MobileSectionNav() {
-  const [active, setActive] = useState<NavSection>("sharing");
-
+export function MobileSectionNav({
+  active = "sharing",
+}: {
+  active?: NavSection;
+}) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-border bg-secondary-background px-4 py-3 md:hidden">
       <LibreDropLogo />
-      <nav aria-label="Mobile section navigation" className="flex gap-1.5">
-        {NAV_ITEMS.map(({ id, label, href }) => {
+      <nav aria-label="Mobile navigation" className="flex gap-1.5">
+        {NAV_ITEMS.map(({ id, href, label }) => {
           const isActive = active === id;
           return (
-            <a
-              key={id}
+            <Link
+              key={href}
               href={href}
-              onClick={() => setActive(id)}
               className={`flex h-8 items-center rounded-base px-2.5 text-xs font-heading transition-all ${
                 isActive
                   ? "border-2 border-border bg-main text-main-foreground shadow-[2px_2px_0px_0px_#000]"
@@ -116,7 +108,7 @@ export function MobileSectionNav() {
               }`}
             >
               {label}
-            </a>
+            </Link>
           );
         })}
       </nav>

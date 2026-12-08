@@ -267,12 +267,9 @@ export function QrPanel({
             {copiedLink ? "Copied site link" : "Copy site link"}
           </Button>
 
-          {/* Yellow waiting banner */}
-          <div className="w-full rounded-base border-2 border-border bg-[#fbd24c] px-4 py-3 text-center text-sm font-heading text-foreground">
-            <span aria-hidden="true" className="mr-1.5">
-              ⏳
-            </span>
-            Waiting for another device to connect...
+          {/* Waiting banner (icon instead of emoji) */}
+          <div className="flex w-full items-center justify-center gap-2 rounded-base border-2 border-border bg-[#fbd24c] px-4 py-3 text-center text-sm font-heading text-foreground">
+            <span>Waiting for another device to connect...</span>
           </div>
         </>
       ) : (
@@ -320,13 +317,6 @@ export function QrPanel({
               Request connection
             </Button>
           </form>
-
-          <div className="w-full rounded-base border-2 border-border bg-[#fbd24c] px-4 py-3 text-center text-sm font-heading text-foreground">
-            <span aria-hidden="true" className="mr-1.5">
-              ⏳
-            </span>
-            Paste your friend&apos;s ID to ask permission to share
-          </div>
         </div>
       )}
     </div>

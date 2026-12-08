@@ -7,16 +7,12 @@ export function Footer() {
       <div className="flex flex-wrap items-center gap-5">
         <Link
           href="/privacy"
-          target="_blank"
-          rel="noopener noreferrer"
           className="font-heading underline underline-offset-4 hover:text-main"
         >
           Privacy
         </Link>
         <Link
           href="/terms"
-          target="_blank"
-          rel="noopener noreferrer"
           className="font-heading underline underline-offset-4 hover:text-main"
         >
           Terms

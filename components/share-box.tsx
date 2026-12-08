@@ -116,7 +116,7 @@ export function ShareBox() {
                   </div>
                 )}
                 <div className="w-full rounded-base border-2 border-border bg-[#fbd24c] px-4 py-3 text-center text-sm font-heading text-foreground">
-                  ⏳ Waiting for permission from other device...
+                  Waiting for permission from other device...
                 </div>
                 <Button
                   variant="neutral"
@@ -140,7 +140,7 @@ export function ShareBox() {
                 </div>
 
                 <div className="w-full rounded-base border-2 border-border bg-main px-4 py-3.5 text-center text-sm font-heading text-main-foreground">
-                  ✓ Connected — drop or select files on the right to send
+                  Connected — drop or select files to send
                 </div>
 
                 <Button

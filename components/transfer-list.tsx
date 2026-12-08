@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Download, X } from "lucide-react";
 import { formatBytes, type TransferItem } from "@/lib/protocol";
 
 interface TransferListProps {
@@ -89,8 +90,9 @@ export function TransferList({
                   )}
 
                   {isDone && item.direction === "send" && (
-                    <span className="inline-flex h-7 shrink-0 items-center justify-center rounded-full border-2 border-border bg-main px-3.5 text-xs font-heading text-foreground">
-                      ✓ Done
+                    <span className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-border bg-main px-3 text-xs font-heading text-foreground">
+                      <Check className="size-3.5 stroke-[2.5]" />
+                      Done
                     </span>
                   )}
 
@@ -101,19 +103,22 @@ export function TransferList({
                         href={item.blobUrl}
                         download={item.name}
                         title={`Download ${item.name}`}
-                        className="inline-flex h-7 shrink-0 items-center justify-center rounded-full border-2 border-border bg-main px-3.5 text-xs font-heading text-foreground shadow-[2px_2px_0px_0px_#000] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
+                        className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-border bg-main px-3 text-xs font-heading text-foreground shadow-[2px_2px_0px_0px_#000] transition-all hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
                       >
-                        ↓ Save
+                        <Download className="size-3.5 stroke-[2.5]" />
+                        Save
                       </a>
                     ) : (
-                      <span className="inline-flex h-7 shrink-0 items-center justify-center rounded-full border-2 border-border bg-main px-3.5 text-xs font-heading text-foreground">
-                        ✓ Done
+                      <span className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-border bg-main px-3 text-xs font-heading text-foreground">
+                        <Check className="size-3.5 stroke-[2.5]" />
+                        Done
                       </span>
                     ))}
 
                   {isError && (
-                    <span className="inline-flex h-7 shrink-0 items-center justify-center rounded-full border-2 border-border bg-[#f56565] px-3.5 text-xs font-heading text-foreground">
-                      ✕ Failed
+                    <span className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-border bg-[#f56565] px-3 text-xs font-heading text-foreground">
+                      <X className="size-3.5 stroke-[2.5]" />
+                      Failed
                     </span>
                   )}
                 </div>
