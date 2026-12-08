@@ -29,26 +29,33 @@ export default function PrivacyPage() {
       <Card className="bg-secondary-background">
         <CardContent className="space-y-4 p-6 text-sm leading-relaxed">
           <p>
-            <strong>No accounts, no file storage.</strong> LibreDrop does not
-            require registration and does not store your files on any server.
-            Files are transferred directly between connected browsers using
-            WebRTC.
+            <strong>No accounts, no file storage.</strong> LibreDrop (hosted at{" "}
+            <a
+              href="https://v0-libredrop-site.vercel.app/"
+              className="underline underline-offset-4"
+            >
+              https://v0-libredrop-site.vercel.app/
+            </a>
+            ) does not require registration and does not store your files on any
+            server. Files are transferred directly between connected browsers
+            using WebRTC in both 1-to-1 File sharing and Broadcast mode.
           </p>
           <p>
-            <strong>Signaling server.</strong> To establish a connection, the
-            PeerJS signaling server handles temporary connection IDs and basic
-            network information needed to pair devices.
+            <strong>No IP address collection by the site.</strong> LibreDrop
+            itself does not log, store, or transmit your IP address to any
+            database or tracking service.
           </p>
           <p>
-            <strong>IP addresses.</strong> Because WebRTC connects browsers
-            directly, connected devices may see each other&apos;s IP address.
-            Only accept connections from people or devices you trust.
+            <strong>Signaling &amp; WebRTC pairing.</strong> To establish a
+            peer-to-peer connection, the PeerJS signaling server handles
+            temporary 6-character session IDs and WebRTC handshake metadata
+            needed to pair devices.
           </p>
           <p>
             <strong>Encrypted relays.</strong> When a direct peer-to-peer
             connection cannot be established on restrictive networks, a TURN
-            relay server may carry the WebRTC-encrypted data between devices in
-            real time without storing files.
+            relay server may carry the DTLS-encrypted WebRTC data between
+            devices in real time without storing files.
           </p>
           <p>
             <strong>Future changes.</strong> If analytics, ads, or additional
