@@ -14,7 +14,8 @@ export type Message =
   | { type: "reject" }
   | { type: "meta"; id: string; name: string; size: number; mime: string }
   | { type: "chunk"; id: string; data: ArrayBuffer }
-  | { type: "done"; id: string };
+  | { type: "done"; id: string }
+  | { type: "peers"; host: string; peers: string[] };
 
 export type PeerStatus =
   | "waiting"
@@ -146,7 +147,8 @@ export function isProtocolMessage(data: unknown): data is Message {
     msg.type === "reject" ||
     msg.type === "meta" ||
     msg.type === "chunk" ||
-    msg.type === "done"
+    msg.type === "done" ||
+    msg.type === "peers"
   );
 }
 

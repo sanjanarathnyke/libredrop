@@ -101,6 +101,7 @@ export function useBroadcast() {
   const [pendingRequests, setPendingRequests] = useState<PendingRequest[]>([]);
   const [listenerStatus, setListenerStatus] = useState<ListenerStatus>("idle");
   const [targetCode, setTargetCode] = useState<string | null>(null);
+  const [roomPeers, setRoomPeers] = useState<string[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [transfers, setTransfers] = useState<TransferItem[]>([]);
   const [sessionKey, setSessionKey] = useState(0);
@@ -174,6 +175,11 @@ export function useBroadcast() {
         setErrorMessage("Broadcast host declined your request.");
         setListenerStatus("error");
         toast.error("Request declined.");
+        return;
+      }
+
+      if (raw.type === "peers") {
+        setRoomPeers(Array.isArray(raw.peers) ? raw.peers : []);
         return;
       }
 
@@ -253,6 +259,7 @@ export function useBroadcast() {
     setListenerStatus("idle");
     setRole("host");
     setTargetCode(null);
+    setRoomPeers([]);
     setErrorMessage(null);
     setTransfers([]);
     cleanupBlobs();
@@ -451,6 +458,21 @@ export function useBroadcast() {
     [clearTimers, handleListenerData, safeSend]
   );
 
+  // Keep all connected listeners synced with the current room device list
+  useEffect(() => {
+    if (role !== "host" || !broadcastCode) return;
+    const msg: Message = {
+      type: "peers",
+      host: broadcastCode,
+      peers: listeners.map((l) => l.code),
+    };
+    for (const conn of listenerConnsRef.current.values()) {
+      if (conn.open) {
+        safeSend(conn, msg);
+      }
+    }
+  }, [role, broadcastCode, listeners, safeSend]);
+
   const allowListener = useCallback(
     (peerId: string) => {
       const req = pendingRequests.find((p) => p.peerId === peerId);
@@ -641,6 +663,7 @@ export function useBroadcast() {
     pendingRequest: pendingRequests[0] ?? null,
     listenerStatus,
     targetCode,
+    roomPeers,
     errorMessage,
     transfers,
     joinBroadcast,

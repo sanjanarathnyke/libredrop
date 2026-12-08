@@ -38,6 +38,7 @@ export function BroadcastBox() {
     pendingRequest,
     listenerStatus,
     targetCode,
+    roomPeers,
     errorMessage,
     transfers,
     joinBroadcast,
@@ -273,6 +274,38 @@ export function BroadcastBox() {
                         Receive-only mode. Files sent by the host appear on the
                         right.
                       </p>
+                    </div>
+
+                    <div className="w-full rounded-base border-2 border-border bg-background/60 p-4 text-left">
+                      <span className="flex items-center gap-2 text-sm font-heading">
+                        <Users className="size-4" />
+                        Connected devices ({roomPeers.length + 1})
+                      </span>
+                      <ul className="mt-3 space-y-2">
+                        <li className="flex items-center justify-between rounded-base border-2 border-border bg-secondary-background px-3 py-2">
+                          <span className="font-mono text-sm font-bold tracking-wider">
+                            {targetCode}
+                          </span>
+                          <span className="rounded-full border-2 border-border bg-[#fbd24c] px-2.5 py-0.5 text-[11px] font-heading">
+                            Host
+                          </span>
+                        </li>
+                        {roomPeers.map((code) => (
+                          <li
+                            key={code}
+                            className="flex items-center justify-between rounded-base border-2 border-border bg-secondary-background px-3 py-2"
+                          >
+                            <span className="font-mono text-sm font-bold tracking-wider">
+                              {code}
+                            </span>
+                            {code === broadcastCode && (
+                              <span className="rounded-full border-2 border-border bg-main px-2.5 py-0.5 text-[11px] font-heading">
+                                You
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </>
                 )}

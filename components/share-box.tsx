@@ -8,6 +8,7 @@ import {
   Loader2,
   RefreshCw,
   Unplug,
+  Users,
 } from "lucide-react";
 import { usePeer } from "@/hooks/use-peer";
 import { normalizeDisplayCode } from "@/lib/protocol";
@@ -137,6 +138,31 @@ export function ShareBox() {
                   <p className="mt-0.5 font-mono text-2xl font-extrabold tracking-[0.22em] text-foreground">
                     {connectedPeerLabel ?? "ACTIVE"}
                   </p>
+                </div>
+
+                <div className="w-full rounded-base border-2 border-border bg-background/60 p-4 text-left">
+                  <span className="flex items-center gap-2 text-sm font-heading">
+                    <Users className="size-4" />
+                    Connected devices (2)
+                  </span>
+                  <ul className="mt-3 space-y-2">
+                    <li className="flex items-center justify-between rounded-base border-2 border-border bg-secondary-background px-3 py-2">
+                      <span className="font-mono text-sm font-bold tracking-wider">
+                        {shareCode ?? "······"}
+                      </span>
+                      <span className="rounded-full border-2 border-border bg-main px-2.5 py-0.5 text-[11px] font-heading">
+                        You
+                      </span>
+                    </li>
+                    <li className="flex items-center justify-between rounded-base border-2 border-border bg-secondary-background px-3 py-2">
+                      <span className="font-mono text-sm font-bold tracking-wider">
+                        {connectedPeerLabel ?? "PEER"}
+                      </span>
+                      <span className="rounded-full border-2 border-border bg-[#5bc0ff] px-2.5 py-0.5 text-[11px] font-heading">
+                        Peer
+                      </span>
+                    </li>
+                  </ul>
                 </div>
 
                 <div className="w-full rounded-base border-2 border-border bg-main px-4 py-3.5 text-center text-sm font-heading text-main-foreground">
