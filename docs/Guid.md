@@ -1,4 +1,4 @@
-# byteferry (working name)
+#LibreDrop (working name)
 
 Browser-to-browser file sharing. Open the site, scan or share a link, send files. No login, no database, no file storage.
 
