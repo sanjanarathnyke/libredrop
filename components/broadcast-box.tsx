@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Loader2, Radio, RefreshCw, Unplug, Users, X } from "lucide-react";
 import { toast } from "sonner";
-import { useBroadcast } from "@/hooks/use-broadcast";
+import { useBroadcastContext } from "@/components/peer-provider";
 import { extractCodeFromInput } from "@/lib/protocol";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -48,11 +48,21 @@ export function BroadcastBox() {
     sendBroadcastFiles,
     clearCompletedTransfers,
     resetBroadcast,
-  } = useBroadcast();
+  } = useBroadcastContext();
 
   const [mode, setMode] = useState<"host" | "join">("host");
   const [inputCode, setInputCode] = useState("");
   const [copied, setCopied] = useState(false);
+  const [isDisconnecting, setIsDisconnecting] = useState(false);
+
+  const handleAnimatedDisconnect = () => {
+    if (isDisconnecting) return;
+    setIsDisconnecting(true);
+    setTimeout(() => {
+      resetBroadcast();
+      setIsDisconnecting(false);
+    }, 550);
+  };
 
   const handleCopyId = async () => {
     if (!broadcastCode) return;
@@ -154,10 +164,18 @@ export function BroadcastBox() {
                         {listeners.length > 0 && (
                           <button
                             type="button"
-                            onClick={resetBroadcast}
-                            className="text-xs font-heading text-red-600 underline underline-offset-2"
+                            disabled={isDisconnecting}
+                            onClick={handleAnimatedDisconnect}
+                            className="inline-flex items-center gap-1 text-xs font-heading text-red-600 underline underline-offset-2 disabled:opacity-60"
                           >
-                            End all
+                            {isDisconnecting ? (
+                              <>
+                                <Loader2 className="size-3 animate-spin" />
+                                Ending...
+                              </>
+                            ) : (
+                              "End all"
+                            )}
                           </button>
                         )}
                       </div>
@@ -327,9 +345,15 @@ export function BroadcastBox() {
                 <Button
                   variant="neutral"
                   className="w-full"
-                  onClick={resetBroadcast}
+                  disabled={isDisconnecting}
+                  onClick={handleAnimatedDisconnect}
                 >
-                  {listenerStatus === "connected" ? (
+                  {isDisconnecting ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      Disconnecting...
+                    </>
+                  ) : listenerStatus === "connected" ? (
                     <>
                       <Unplug className="size-4" />
                       Leave broadcast

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
@@ -10,7 +11,7 @@ import {
   Unplug,
   Users,
 } from "lucide-react";
-import { usePeer } from "@/hooks/use-peer";
+import { usePeerContext } from "@/components/peer-provider";
 import { normalizeDisplayCode } from "@/lib/protocol";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -51,7 +52,18 @@ export function ShareBox() {
     clearCompletedTransfers,
     disconnect,
     resetSession,
-  } = usePeer();
+  } = usePeerContext();
+
+  const [isDisconnecting, setIsDisconnecting] = useState(false);
+
+  const handleDisconnect = () => {
+    if (isDisconnecting) return;
+    setIsDisconnecting(true);
+    setTimeout(() => {
+      disconnect();
+      setIsDisconnecting(false);
+    }, 550);
+  };
 
   const handleJoinCode = (code: string) => {
     connectToCode(code);
@@ -130,7 +142,11 @@ export function ShareBox() {
             )}
 
             {status === "connected" && (
-              <div className="flex flex-col gap-4">
+              <div
+                className={`flex flex-col gap-4 transition-all duration-300 ${
+                  isDisconnecting ? "scale-[0.98] opacity-60" : ""
+                }`}
+              >
                 <div className="rounded-base border-2 border-border bg-secondary-background px-4 py-3 shadow-shadow">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground/55">
                     Connected peer ID
@@ -174,10 +190,20 @@ export function ShareBox() {
                   variant="neutral"
                   size="lg"
                   className="h-11 w-full"
-                  onClick={disconnect}
+                  disabled={isDisconnecting}
+                  onClick={handleDisconnect}
                 >
-                  <Unplug className="h-4 w-4" />
-                  Disconnect
+                  {isDisconnecting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Disconnecting...
+                    </>
+                  ) : (
+                    <>
+                      <Unplug className="h-4 w-4" />
+                      Disconnect
+                    </>
+                  )}
                 </Button>
               </div>
             )}

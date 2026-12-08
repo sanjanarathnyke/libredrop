@@ -30,7 +30,14 @@ export default function TermsPage() {
         <CardContent className="space-y-4 p-6 text-sm leading-relaxed">
           <p>
             <strong>Use responsibly.</strong> You are solely responsible for
-            the files you share and receive through LibreDrop. Do not use the
+            the files you share and receive through LibreDrop (
+            <a
+              href="https://v0-libredrop-site.vercel.app/"
+              className="underline underline-offset-4"
+            >
+              https://v0-libredrop-site.vercel.app/
+            </a>
+            ) in both 1-to-1 File sharing and Broadcast mode. Do not use the
             service to transfer unlawful, harmful, or infringing content.
           </p>
           <p>
@@ -40,8 +47,9 @@ export default function TermsPage() {
             either page is closed.
           </p>
           <p>
-            <strong>Limits.</strong> Individual files are limited to 100 MB.
-            Only connect to devices and links you trust.
+            <strong>Limits &amp; permissions.</strong> Individual files are
+            limited to 100 MB. Only allow connections from devices and IDs you
+            trust.
           </p>
           <p>
             <strong>License.</strong> LibreDrop is open-source software

@@ -15,16 +15,22 @@ const FAQ_ITEMS = [
       "Directly between browsers using WebRTC data channels — peer-to-peer with end-to-end DTLS encryption.",
   },
   {
+    id: "broadcast",
+    question: "What is Broadcast mode and how is it different from File sharing?",
+    answer:
+      "File sharing connects two devices 1-to-1 where both can send files. Broadcast lets one Host send files to multiple connected devices at once in receive-only mode. Broadcast IDs are strictly isolated from 1-to-1 Share IDs so they cannot cross-connect.",
+  },
+  {
     id: "stored",
     question: "Are files stored anywhere?",
     answer:
-      "No. LibreDrop never uploads or stores your files on a server. On strict networks or mobile data, encrypted chunks pass directly through a TURN relay in real time.",
+      "No. LibreDrop never uploads or stores your files on a server. On strict networks or mobile data, encrypted chunks pass through a TURN relay in real time without being saved.",
   },
   {
     id: "account",
     question: "Do I need an account?",
     answer:
-      "No. Open LibreDrop, scan the QR code or enter the 6-character Share ID, and start sending files immediately.",
+      "No. Open LibreDrop, share your 6-character ID or Broadcast ID, tap Allow, and start sending files immediately.",
   },
   {
     id: "limit",
