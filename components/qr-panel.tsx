@@ -73,6 +73,7 @@ export function QrPanel({
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [baseOrigin, setBaseOrigin] = useState<string>("");
+  const [isPublicOrigin, setIsPublicOrigin] = useState<boolean>(false);
   const [inputCode, setInputCode] = useState(prefilled);
 
   useEffect(() => {
@@ -92,44 +93,61 @@ export function QrPanel({
 
     if (configuredEnvUrl) {
       setBaseOrigin(configuredEnvUrl);
+      setIsPublicOrigin(true);
       return;
     }
 
     const isLocalNetwork = isPrivateOrLocalHostname(hostname);
     setBaseOrigin(origin);
+    setIsPublicOrigin(!isLocalNetwork);
 
     if (!isLocalNetwork) return;
 
     let active = true;
-    fetch("/api/lan-ip", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            publicOrigin?: string | null;
-            ip?: string | null;
-          } | null
-        ) => {
-          if (!active || !data) return;
-          if (data.publicOrigin) {
-            setBaseOrigin(data.publicOrigin);
-          } else if (
-            data.ip &&
-            (hostname === "localhost" ||
-              hostname === "127.0.0.1" ||
-              hostname === "[::1]")
-          ) {
-            const portPart = port ? `:${port}` : "";
-            setBaseOrigin(`${protocol}//${data.ip}${portPart}`);
+    let pollTimer: ReturnType<typeof setInterval> | null = null;
+
+    const checkOrigin = () => {
+      fetch("/api/lan-ip", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then(
+          (
+            data: {
+              publicOrigin?: string | null;
+              ip?: string | null;
+            } | null
+          ) => {
+            if (!active || !data) return;
+            if (data.publicOrigin) {
+              setBaseOrigin(data.publicOrigin);
+              setIsPublicOrigin(true);
+              if (pollTimer) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+              }
+            } else if (
+              data.ip &&
+              (hostname === "localhost" ||
+                hostname === "127.0.0.1" ||
+                hostname === "[::1]")
+            ) {
+              const portPart = port ? `:${port}` : "";
+              setBaseOrigin(`${protocol}//${data.ip}${portPart}`);
+              setIsPublicOrigin(false);
+            }
           }
-        }
-      )
-      .catch(() => {
-        // Keep window.location.origin fallback
-      });
+        )
+        .catch(() => {
+          // Keep fallback origin
+        });
+    };
+
+    checkOrigin();
+    // Poll briefly so if `npm run dev:public` finishes starting the tunnel after page load, it updates automatically
+    pollTimer = setInterval(checkOrigin, 3000);
 
     return () => {
       active = false;
+      if (pollTimer) clearInterval(pollTimer);
     };
   }, []);
 
@@ -257,15 +275,23 @@ export function QrPanel({
           </div>
 
           {/* Copy clean site link button (does NOT attach ?to= so opening the link never auto-requests!) */}
-          <Button
-            type="button"
-            size="lg"
-            className="h-12 w-full text-base font-heading"
-            disabled={!siteUrl}
-            onClick={handleCopySiteLink}
-          >
-            {copiedLink ? "Copied site link" : "Copy site link"}
-          </Button>
+          <div className="w-full space-y-1.5">
+            <Button
+              type="button"
+              size="lg"
+              className="h-12 w-full text-base font-heading"
+              disabled={!siteUrl}
+              onClick={handleCopySiteLink}
+            >
+              {copiedLink ? "Copied site link" : "Copy site link"}
+            </Button>
+            {siteUrl && (
+              <p className="truncate text-center font-mono text-[11px] text-foreground/65">
+                {isPublicOrigin ? "Public: " : "Local Wi-Fi: "}
+                {siteUrl}
+              </p>
+            )}
+          </div>
 
           {/* Waiting banner (icon instead of emoji) */}
           <div className="flex w-full items-center justify-center gap-2 rounded-base border-2 border-border bg-[#fbd24c] px-4 py-3 text-center text-sm font-heading text-foreground">
