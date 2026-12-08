@@ -40,8 +40,11 @@ export function LibreDropLogo() {
           />
         </g>
       </svg>
-      <span className="inline-block whitespace-nowrap bg-gradient-to-r from-foreground via-[#059669] to-foreground bg-[length:200%_auto] bg-clip-text [-webkit-background-clip:text] text-2xl font-heading tracking-tight text-transparent [-webkit-text-fill-color:transparent] animate-[logo-text-flow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
-        LibreDrop
+      <span className="whitespace-nowrap text-2xl font-heading tracking-tight">
+        <span className="text-[#059669] animate-[logo-color-pulse_3s_ease-in-out_infinite] motion-reduce:animate-none">
+          Libre
+        </span>
+        <span className="text-foreground">Drop</span>
       </span>
     </Link>
   );
