@@ -1,20 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LibreDrop
 
-## Getting Started
+![LibreDrop](public/libredrop.png)
 
-First, run the development server:
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+[![WebRTC](https://img.shields.io/badge/WebRTC-P2P-24d69a)](https://webrtc.org/)
+
+Open-source file sharing from browser to browser. Send files between laptops, phones and tablets with no login, no app to install and no server-side file storage.
+
+**Live demo:** https://v0-libredrop-site.vercel.app/
+
+## Features
+
+- **Direct sharing (1-to-1):** connect with a 6-character Share ID or QR code and send both ways
+- **Broadcast (1-to-many):** send once to multiple receive-only listeners using a separate Broadcast ID, shared via a join QR code or invite link
+- **Permission first:** every connection needs an Allow from the other side
+- **Live device list:** see who is connected to a broadcast
+- **Private by design:** no accounts, cookies or database; transfers are encrypted with WebRTC DTLS
+- **Works across networks:** STUN/TURN support for Wi-Fi and mobile data
+- **Responsive UI:** neobrutalist design for desktop and mobile, with a built-in guide and FAQ
+
+## How to use
+
+### Direct sharing
+
+1. Open LibreDrop on both devices
+2. Enter the other device's Share ID (or scan its QR code) and request a connection
+3. The other side taps **Allow**
+4. Drop or select your files
+
+### Broadcast
+
+1. Open **Broadcast** and share your Broadcast ID, QR code, or invite link
+2. Listeners choose **Join Broadcast** and enter the ID
+3. Allow each request
+4. Send files to everyone at once
+
+> Keep the page open on all devices until the transfer finishes.
+
+## Tech stack
+
+Next.js 16, TypeScript, Tailwind CSS v4, shadcn with neobrutalism styling, PeerJS (WebRTC), qrcode.react, react-dropzone
+
+## Getting started
+
+Requires Node.js 20+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/sanjanarathnyke/libredrop.git
+cd libredrop
+npm install
+npm run dev:local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
+
+| Command | Purpose |
+|---|---|
+| `npm run dev:local` | Local development, same Wi-Fi |
+| `npm run dev` | Development with a public Cloudflare tunnel |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build |
 
 ## Sharing modes
 
@@ -26,19 +73,21 @@ Lobby members connect directly to each other in a mesh, so every member can see 
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` to set a custom public URL (`NEXT_PUBLIC_APP_URL`) or your own TURN server (Cloudflare, Metered.ca or a static server) for strict networks.
 
-## Learn More
+## Privacy
 
-To learn more about Next.js, take a look at the following resources:
+Files are never stored on a server. A signaling server helps devices find each other, and when a direct connection isn't possible, encrypted data passes through a TURN relay. See the Privacy Policy on the live site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Issues and pull requests are welcome.
 
-## Deploy on Vercel
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit your changes
+4. Push and open a pull request
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Released under the [MIT License](LICENSE).

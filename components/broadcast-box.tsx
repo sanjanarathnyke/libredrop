@@ -1,10 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { QRCodeSVG } from "qrcode.react";
 import { Loader2, Radio, RefreshCw, Unplug, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { useBroadcastContext } from "@/components/peer-provider";
-import { extractCodeFromInput } from "@/lib/protocol";
+import { useSiteOrigin } from "@/hooks/use-site-origin";
+import { copyText } from "@/lib/clipboard";
+import { extractCodeFromInput, normalizeDisplayCode } from "@/lib/protocol";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -17,18 +21,6 @@ import {
 } from "@/components/ui/dialog";
 import { DropZone } from "@/components/drop-zone";
 import { TransferList } from "@/components/transfer-list";
-
-async function copyText(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fallback
-    }
-  }
-  return false;
-}
 
 export function BroadcastBox() {
   const {
@@ -50,10 +42,25 @@ export function BroadcastBox() {
     resetBroadcast,
   } = useBroadcastContext();
 
-  const [mode, setMode] = useState<"host" | "join">("host");
-  const [inputCode, setInputCode] = useState("");
+  const searchParams = useSearchParams();
+  const prefillCode = searchParams.get("id")?.trim() ?? "";
+
+  const [mode, setMode] = useState<"host" | "join">(
+    prefillCode ? "join" : "host"
+  );
+  const [inputCode, setInputCode] = useState(() =>
+    prefillCode ? normalizeDisplayCode(prefillCode).toUpperCase() : ""
+  );
   const [copied, setCopied] = useState(false);
+  const [copiedInvite, setCopiedInvite] = useState(false);
   const [isDisconnecting, setIsDisconnecting] = useState(false);
+  const { siteUrl, isPublicOrigin } = useSiteOrigin();
+
+  // QR opens the join tab with the host's broadcast ID pre-filled (still requires tapping Join)
+  const inviteUrl =
+    broadcastCode && siteUrl
+      ? `${siteUrl}/broadcast?id=${encodeURIComponent(broadcastCode)}`
+      : "";
 
   const handleAnimatedDisconnect = () => {
     if (isDisconnecting) return;
@@ -72,6 +79,19 @@ export function BroadcastBox() {
       setTimeout(() => setCopied(false), 2000);
     } else {
       toast.error("Could not copy Broadcast ID");
+    }
+  };
+
+  const handleCopyInviteLink = async () => {
+    if (!inviteUrl) return;
+    if (await copyText(inviteUrl)) {
+      setCopiedInvite(true);
+      toast.success(
+        "Invite link copied — send it to devices joining your broadcast"
+      );
+      setTimeout(() => setCopiedInvite(false), 2000);
+    } else {
+      toast.error("Could not copy invite link");
     }
   };
 
@@ -153,6 +173,34 @@ export function BroadcastBox() {
                       >
                         {copied ? "Copied" : "Copy ID"}
                       </button>
+                    </div>
+
+                    <div className="my-1 flex size-56 items-center justify-center self-center rounded-base border-2 border-border bg-white p-4">
+                      {inviteUrl ? (
+                        <QRCodeSVG value={inviteUrl} size={190} level="M" />
+                      ) : (
+                        <span className="text-sm text-foreground/55">
+                          Generating ID...
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="w-full space-y-1.5">
+                      <Button
+                        type="button"
+                        size="lg"
+                        className="h-12 w-full text-base font-heading"
+                        disabled={!inviteUrl}
+                        onClick={handleCopyInviteLink}
+                      >
+                        {copiedInvite ? "Copied invite link" : "Copy invite link"}
+                      </Button>
+                      {inviteUrl && (
+                        <p className="truncate text-center font-mono text-[11px] text-foreground/65">
+                          {isPublicOrigin ? "Public: " : "Local Wi-Fi: "}
+                          {inviteUrl}
+                        </p>
+                      )}
                     </div>
 
                     <div className="rounded-base border-2 border-border bg-background/60 p-4">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { MobileSectionNav, Sidebar } from "@/components/sidebar";
 import { BroadcastBox } from "@/components/broadcast-box";
 import { Footer } from "@/components/footer";
@@ -27,7 +28,15 @@ export default function BroadcastPage() {
               </p>
             </div>
 
-            <BroadcastBox />
+            <Suspense
+              fallback={
+                <div className="w-full rounded-base border-2 border-border bg-secondary-background p-8 text-center shadow-shadow">
+                  Loading session...
+                </div>
+              }
+            >
+              <BroadcastBox />
+            </Suspense>
           </section>
 
           <Footer />

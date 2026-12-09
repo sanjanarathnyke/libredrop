@@ -15,7 +15,7 @@ export default function HomePage() {
           <section id="sharing" className="space-y-6">
             <div className="space-y-1.5">
               <h1 className="text-3xl font-heading tracking-tight text-foreground sm:text-4xl">
-                File sharing
+                Direct sharing
               </h1>
               <p className="text-sm text-foreground/70">
                 Send files directly between browsers: laptop, phone, anywhere.

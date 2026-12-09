@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             <strong>Direct WebRTC &amp; encryption.</strong> Files transfer
-            directly between browsers in both 1-to-1 File sharing and Broadcast
+            directly between browsers in both 1-to-1 Direct sharing and Broadcast
             mode, encrypted in transit using WebRTC DTLS. When a direct
             connection is blocked by a firewall, a TURN relay forwards the
             DTLS-encrypted chunks in real time without storing them.
