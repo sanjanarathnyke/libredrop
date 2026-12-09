@@ -38,14 +38,6 @@
 - Node.js 20+
 - npm / pnpm
 
-### Installation
-
-```bash
-git clone https://github.com/sanjanarathnyke/libredrop.git
-cd libredrop
-npm install
-```
-
 ### Development
 
 - **With public HTTPS tunnel** (works across different Wi-Fi / 4G/5G networks):
