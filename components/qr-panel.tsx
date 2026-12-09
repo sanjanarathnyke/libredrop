@@ -4,58 +4,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useSiteOrigin } from "@/hooks/use-site-origin";
+import { copyText } from "@/lib/clipboard";
 import { extractCodeFromInput, normalizeDisplayCode } from "@/lib/protocol";
 
 interface QrPanelProps {
   shareCode: string | null;
   initialJoinCode?: string | null;
   onJoinCode: (code: string) => void;
-}
-
-function isPrivateOrLocalHostname(hostname: string): boolean {
-  if (
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "[::1]" ||
-    hostname.endsWith(".local")
-  ) {
-    return true;
-  }
-  if (hostname.startsWith("192.168.") || hostname.startsWith("10.")) return true;
-  const match172 = /^172\.(\d+)\./.exec(hostname);
-  if (match172) {
-    const second = Number(match172[1]);
-    return second >= 16 && second <= 31;
-  }
-  return false;
-}
-
-async function copyText(text: string): Promise<boolean> {
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fallback for plain HTTP LAN origins
-    }
-  }
-  if (typeof document !== "undefined") {
-    try {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(textarea);
-      return ok;
-    } catch {
-      return false;
-    }
-  }
-  return false;
 }
 
 export function QrPanel({
@@ -72,91 +28,23 @@ export function QrPanel({
   );
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
-  const [baseOrigin, setBaseOrigin] = useState<string>("");
-  const [isPublicOrigin, setIsPublicOrigin] = useState<boolean>(false);
   const [inputCode, setInputCode] = useState(prefilled);
+  const { siteUrl, isPublicOrigin } = useSiteOrigin();
 
   useEffect(() => {
     if (prefilled) {
+      // Keep the join tab in sync when the prefilled ID changes via client-side navigation.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing local form state to URL state
       setInputCode(prefilled);
       setMode("join");
     }
   }, [prefilled]);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const { protocol, hostname, port, origin } = window.location;
-    const configuredEnvUrl = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(
-      /\/$/,
-      ""
-    );
-
-    if (configuredEnvUrl) {
-      setBaseOrigin(configuredEnvUrl);
-      setIsPublicOrigin(true);
-      return;
-    }
-
-    const isLocalNetwork = isPrivateOrLocalHostname(hostname);
-    setBaseOrigin(origin);
-    setIsPublicOrigin(!isLocalNetwork);
-
-    if (!isLocalNetwork) return;
-
-    let active = true;
-    let pollTimer: ReturnType<typeof setInterval> | null = null;
-
-    const checkOrigin = () => {
-      fetch("/api/lan-ip", { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .then(
-          (
-            data: {
-              publicOrigin?: string | null;
-              ip?: string | null;
-            } | null
-          ) => {
-            if (!active || !data) return;
-            if (data.publicOrigin) {
-              setBaseOrigin(data.publicOrigin);
-              setIsPublicOrigin(true);
-              if (pollTimer) {
-                clearInterval(pollTimer);
-                pollTimer = null;
-              }
-            } else if (
-              data.ip &&
-              (hostname === "localhost" ||
-                hostname === "127.0.0.1" ||
-                hostname === "[::1]")
-            ) {
-              const portPart = port ? `:${port}` : "";
-              setBaseOrigin(`${protocol}//${data.ip}${portPart}`);
-              setIsPublicOrigin(false);
-            }
-          }
-        )
-        .catch(() => {
-          // Keep fallback origin
-        });
-    };
-
-    checkOrigin();
-    // Poll briefly so if `npm run dev:public` finishes starting the tunnel after page load, it updates automatically
-    pollTimer = setInterval(checkOrigin, 3000);
-
-    return () => {
-      active = false;
-      if (pollTimer) clearInterval(pollTimer);
-    };
-  }, []);
-
   // Clean site URL (NO auto-connect query param!) so sharing the link simply opens LibreDrop for your friend
-  const siteUrl = baseOrigin;
   // QR code opens the Enter ID tab with this device's ID pre-filled (still requires tapping Request connection)
   const qrUrl =
-    shareCode && baseOrigin
-      ? `${baseOrigin}/?id=${encodeURIComponent(shareCode)}`
+    shareCode && siteUrl
+      ? `${siteUrl}/?id=${encodeURIComponent(shareCode)}`
       : "";
 
   const handleCopySiteLink = async () => {

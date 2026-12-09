@@ -14,7 +14,7 @@ Open-source file sharing from browser to browser. Send files between laptops, ph
 ## Features
 
 - **Direct sharing (1-to-1):** connect with a 6-character Share ID or QR code and send both ways
-- **Broadcast (1-to-many):** send once to multiple receive-only listeners using a separate Broadcast ID
+- **Broadcast (1-to-many):** send once to multiple receive-only listeners using a separate Broadcast ID, shared via a join QR code or invite link
 - **Permission first:** every connection needs an Allow from the other side
 - **Live device list:** see who is connected to a broadcast
 - **Private by design:** no accounts, cookies or database; transfers are encrypted with WebRTC DTLS
@@ -32,7 +32,7 @@ Open-source file sharing from browser to browser. Send files between laptops, ph
 
 ### Broadcast
 
-1. Open **Broadcast** and share your Broadcast ID
+1. Open **Broadcast** and share your Broadcast ID, QR code, or invite link
 2. Listeners choose **Join Broadcast** and enter the ID
 3. Allow each request
 4. Send files to everyone at once
@@ -82,4 +82,4 @@ Issues and pull requests are welcome.
 
 ## License
 
-[MIT](https://opensource.org/licenses/MIT)
+Released under the [MIT License](LICENSE).

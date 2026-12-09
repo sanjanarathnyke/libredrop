@@ -2,6 +2,7 @@
   "name": "libredrop",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "node scripts/dev-public.mjs",
     "dev:local": "next dev",
