@@ -1,10 +1,11 @@
 import Link from "next/link";
 
-export type NavSection = "sharing" | "broadcast" | "guide" | "faq";
+export type NavSection = "sharing" | "broadcast" | "lobby" | "guide" | "faq";
 
 const NAV_ITEMS: { id: NavSection; href: string; label: string }[] = [
   { id: "sharing", href: "/", label: "Direct" },
   { id: "broadcast", href: "/broadcast", label: "Broadcast" },
+  { id: "lobby", href: "/lobby", label: "Lobby" },
   { id: "guide", href: "/guide", label: "Guide" },
   { id: "faq", href: "/faq", label: "FAQ" },
 ];

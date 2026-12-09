@@ -4,6 +4,7 @@ export const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100 MB
 
 export const PEER_ID_PREFIX = "libredrop-";
 export const BROADCAST_PEER_ID_PREFIX = "libredrop-bc-";
+export const LOBBY_PEER_ID_PREFIX = "libredrop-lobby-";
 const LEGACY_PEER_ID_PREFIX = "byteferry-";
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const SHORT_CODE_LENGTH = 6;
@@ -15,7 +16,19 @@ export type Message =
   | { type: "meta"; id: string; name: string; size: number; mime: string }
   | { type: "chunk"; id: string; data: ArrayBuffer }
   | { type: "done"; id: string }
-  | { type: "peers"; host: string; peers: string[] };
+  | { type: "peers"; host: string; peers: string[] }
+  | { type: "lobby-hello"; name: string }
+  | { type: "lobby-roster"; host: string; members: LobbyMemberInfo[] }
+  | { type: "lobby-text"; id: string; text: string; at: number }
+  | { type: "lobby-kicked" }
+  | { type: "lobby-ended" }
+  | { type: "lobby-full" };
+
+export interface LobbyMemberInfo {
+  code: string;
+  name: string;
+  isHost: boolean;
+}
 
 export type PeerStatus =
   | "waiting"
@@ -38,6 +51,8 @@ export interface TransferItem {
   bytesHandled: number;
   blobUrl?: string;
   error?: string;
+  /** Lobby mode: the peer code this transfer is with (absent for 1-to-1/broadcast). */
+  peerCode?: string;
 }
 
 export function generateShortCode(length = SHORT_CODE_LENGTH): string {
@@ -138,6 +153,47 @@ export function broadcastCodeToPeerId(code: string): string {
   return `${BROADCAST_PEER_ID_PREFIX}${clean}`;
 }
 
+export function normalizeLobbyCode(codeOrPeerId: string): string {
+  let clean = codeOrPeerId.trim();
+  if (clean.includes("://") || clean.includes("/") || clean.includes("?id=")) {
+    try {
+      const url = clean.includes("://")
+        ? new URL(clean)
+        : new URL(clean, "http://placeholder.local");
+      const id = url.searchParams.get("id");
+      if (id) clean = id;
+    } catch {
+      // Fall through to plain code normalization
+    }
+  }
+  if (clean.toLowerCase().startsWith(LOBBY_PEER_ID_PREFIX)) {
+    clean = clean.slice(LOBBY_PEER_ID_PREFIX.length);
+  }
+  return normalizeDisplayCode(clean);
+}
+
+export function lobbyCodeToPeerId(codeOrPeerId: string): string {
+  const clean = normalizeLobbyCode(codeOrPeerId);
+  if (!clean) return "";
+  return `${LOBBY_PEER_ID_PREFIX}${clean}`;
+}
+
+export function peerIdToLobbyCode(peerId: string | null): string | null {
+  if (!peerId) return null;
+  if (peerId.startsWith(LOBBY_PEER_ID_PREFIX)) {
+    return peerId.slice(LOBBY_PEER_ID_PREFIX.length);
+  }
+  return peerId;
+}
+
+export function isLobbyPeerId(peerId: string): boolean {
+  return peerId.startsWith(LOBBY_PEER_ID_PREFIX);
+}
+
+export function isValidLobbyCode(code: string): boolean {
+  return /^[A-Z0-9]{6}$/.test(code);
+}
+
 export function isProtocolMessage(data: unknown): data is Message {
   if (!data || typeof data !== "object" || !("type" in data)) return false;
   const msg = data as { type: unknown };
@@ -148,7 +204,13 @@ export function isProtocolMessage(data: unknown): data is Message {
     msg.type === "meta" ||
     msg.type === "chunk" ||
     msg.type === "done" ||
-    msg.type === "peers"
+    msg.type === "peers" ||
+    msg.type === "lobby-hello" ||
+    msg.type === "lobby-roster" ||
+    msg.type === "lobby-text" ||
+    msg.type === "lobby-kicked" ||
+    msg.type === "lobby-ended" ||
+    msg.type === "lobby-full"
   );
 }
 

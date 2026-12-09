@@ -21,14 +21,14 @@ function isPrivateOrLocalHostname(hostname: string): boolean {
 }
 
 export interface SiteOrigin {
-  /** Site root URL without a trailing slash, e.g. https://libredrop.example.com */
+  /** Site root URL without a trailing slash. */
   siteUrl: string;
-  /** True when the origin is reachable outside the local network (public URL or tunnel). */
+  /** True when the origin is reachable outside the local network. */
   isPublicOrigin: boolean;
 }
 
 /**
- * Resolves the URL devices should open to reach this app:
+ * Resolves the URL other devices should open:
  * NEXT_PUBLIC_APP_URL first, then a live public tunnel, then the LAN IP.
  */
 export function useSiteOrigin(): SiteOrigin {
@@ -97,7 +97,7 @@ export function useSiteOrigin(): SiteOrigin {
     };
 
     checkOrigin();
-    // Poll briefly so if `npm run dev:public` finishes starting the tunnel after page load, it updates automatically
+    // Poll briefly in case the public tunnel finishes starting after page load.
     pollTimer = setInterval(checkOrigin, 3000);
 
     return () => {

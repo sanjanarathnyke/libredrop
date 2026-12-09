@@ -21,6 +21,12 @@ const FAQ_ITEMS = [
       "Direct connects two devices 1-to-1 where both can send files. Broadcast lets one Host send files to multiple connected devices at once in receive-only mode. Broadcast IDs are strictly isolated from 1-to-1 Share IDs so they cannot cross-connect.",
   },
   {
+    id: "lobby",
+    question: "What is a Lobby and who can see my IP address?",
+    answer:
+      "A Lobby is a small invite-only room (up to 8 guests plus the host) where everyone can send files and notes to everyone else. The host approves each member once. Lobby members connect directly to each other, so they can see each other's public IP addresses — only invite people you trust. The lobby and its activity feed disappear when the host ends it.",
+  },
+  {
     id: "stored",
     question: "Are files stored anywhere?",
     answer:
@@ -30,7 +36,7 @@ const FAQ_ITEMS = [
     id: "account",
     question: "Do I need an account?",
     answer:
-      "No. Open LibreDrop, share your 6-character ID or Broadcast ID, tap Allow, and start sending files immediately.",
+      "No. Open LibreDrop, share your 6-character ID, Broadcast ID, or Lobby ID, tap Allow, and start sending files immediately.",
   },
   {
     id: "limit",

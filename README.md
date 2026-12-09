@@ -63,7 +63,15 @@ Open http://localhost:3000.
 | `npm run build` | Production build |
 | `npm run start` | Run the production build |
 
-## Configuration (optional)
+## Sharing modes
+
+- **File sharing (1-to-1):** share a 6-character ID, approve the peer, then send files both ways.
+- **Broadcast:** one host sends files to many connected listeners in receive-only mode.
+- **Lobby:** an invite-only room where the host approves each member once, and everyone can send files and notes to everyone else.
+
+Lobby members connect directly to each other in a mesh, so every member can see the others' public IP addresses. Only invite people you trust. The lobby and its activity feed disappear when the host ends it.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 Copy `.env.example` to `.env.local` to set a custom public URL (`NEXT_PUBLIC_APP_URL`) or your own TURN server (Cloudflare, Metered.ca or a static server) for strict networks.
 
