@@ -53,11 +53,13 @@ export function TransferList({
             const isDone = item.status === "done";
             const isError = item.status === "error";
 
-            const subtitle = isError
-              ? item.error || "Connection lost"
-              : isTransferring
-                ? `${formatBytes(item.bytesHandled)} of ${formatBytes(item.size)}`
-                : formatBytes(item.size);
+            const subtitle = `${item.peerCode ? `${item.direction === "send" ? "To" : "From"} ${item.peerCode} · ` : ""}${
+              isError
+                ? item.error || "Connection lost"
+                : isTransferring
+                  ? `${formatBytes(item.bytesHandled)} of ${formatBytes(item.size)}`
+                  : formatBytes(item.size)
+            }`;
 
             const barFillClass = isError
               ? "bg-[#f56565]"
