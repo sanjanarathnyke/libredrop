@@ -8,14 +8,14 @@ export function Guide() {
           Guide
         </h1>
         <p className="text-sm text-foreground/75">
-          Two ways to share — pick 1-to-1 File sharing or 1-to-Many Broadcast.
+          Two ways to share — pick 1-to-1 Direct or 1-to-Many Broadcast.
         </p>
       </div>
 
-      {/* 1. File sharing (1-to-1 P2P) */}
+      {/* 1. Direct (1-to-1 P2P) */}
       <Card className="w-full gap-0 overflow-hidden bg-secondary-background py-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border bg-main/25 px-5 py-3.5">
-          <h2 className="text-lg font-heading">1. File sharing (1-to-1 P2P)</h2>
+          <h2 className="text-lg font-heading">1. Direct (1-to-1 P2P)</h2>
           <span className="rounded-full border-2 border-border bg-main px-3 py-0.5 text-xs font-heading">
             Two-way transfer
           </span>

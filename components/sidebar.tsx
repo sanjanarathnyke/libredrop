@@ -3,7 +3,7 @@ import Link from "next/link";
 export type NavSection = "sharing" | "broadcast" | "guide" | "faq";
 
 const NAV_ITEMS: { id: NavSection; href: string; label: string }[] = [
-  { id: "sharing", href: "/", label: "File sharing" },
+  { id: "sharing", href: "/", label: "Direct" },
   { id: "broadcast", href: "/broadcast", label: "Broadcast" },
   { id: "guide", href: "/guide", label: "Guide" },
   { id: "faq", href: "/faq", label: "FAQ" },

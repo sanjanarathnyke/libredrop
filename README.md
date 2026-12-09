@@ -13,7 +13,7 @@
 
 ## Features
 
-- **1-to-1 File Sharing (`/`)**: Connect two devices using a 6-character Share ID or QR code. Both sides can send and receive files after explicit **Allow / Decline** permission.
+- **Direct (1-to-1) (`/`)**: Connect two devices using a 6-character Share ID or QR code. Both sides can send and receive files after explicit **Allow / Decline** permission.
 - **1-to-Many Broadcast (`/broadcast`)**: Host a broadcast room using an isolated Broadcast ID (`libredrop-bc-*`). Multiple listeners can join in receive-only mode, and all connected devices see the live **Connected devices** list.
 - **Direct WebRTC + DTLS Encryption**: Files are sliced into **16 KB** chunks (`file.slice()`), streamed with **1 MB** `bufferedAmount` backpressure, and encrypted in transit via WebRTC DTLS.
 - **No Accounts, No Storage**: Zero cookies, zero databases, and zero file uploads to any server.
@@ -88,7 +88,7 @@ Copy `.env.example` to `.env.local` if you want to pin a custom public URL or ad
 
 ```text
 app/
-  page.tsx              # 1-to-1 File sharing
+  page.tsx              # Direct (1-to-1)
   broadcast/page.tsx    # 1-to-Many Broadcast mode
   guide/page.tsx        # Visual SVG guides
   faq/page.tsx          # Frequently asked questions

@@ -42,7 +42,7 @@ export default function TermsPage() {
             >
               https://v0-libredrop-site.vercel.app/
             </a>
-            ) in both 1-to-1 File sharing and Broadcast mode. Do not transfer
+            ) in both 1-to-1 Direct sharing and Broadcast mode. Do not transfer
             unlawful, harmful, infringing, or malicious content.
           </p>
           <p>

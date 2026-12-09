@@ -348,7 +348,7 @@ export function useBroadcast() {
         if (err.type === "peer-unavailable") {
           clearTimers();
           setErrorMessage(
-            "Broadcast ID not found. Make sure you entered a Broadcast ID (not a 1-to-1 File sharing ID) and the host's page is open."
+            "Broadcast ID not found. Make sure you entered a Broadcast ID (not a 1-to-1 Direct ID) and the host's page is open."
           );
           setListenerStatus("error");
           toast.error("Broadcast ID not found.");

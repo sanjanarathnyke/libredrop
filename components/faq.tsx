@@ -16,9 +16,9 @@ const FAQ_ITEMS = [
   },
   {
     id: "broadcast",
-    question: "What is Broadcast mode and how is it different from File sharing?",
+    question: "What is Broadcast mode and how is it different from Direct?",
     answer:
-      "File sharing connects two devices 1-to-1 where both can send files. Broadcast lets one Host send files to multiple connected devices at once in receive-only mode. Broadcast IDs are strictly isolated from 1-to-1 Share IDs so they cannot cross-connect.",
+      "Direct connects two devices 1-to-1 where both can send files. Broadcast lets one Host send files to multiple connected devices at once in receive-only mode. Broadcast IDs are strictly isolated from 1-to-1 Share IDs so they cannot cross-connect.",
   },
   {
     id: "stored",
