@@ -1,6 +1,6 @@
 # LibreDrop
 
-![LibreDrop](public/libredrop-social.png)
+![LibreDrop](public/libredrop.png)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
