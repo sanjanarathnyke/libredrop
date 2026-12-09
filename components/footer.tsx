@@ -17,14 +17,6 @@ export function Footer() {
         >
           Terms
         </Link>
-        <a
-          href="https://github.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-heading underline underline-offset-4 hover:text-main"
-        >
-          GitHub
-        </a>
       </div>
     </footer>
   );
