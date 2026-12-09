@@ -1,119 +1,85 @@
 # LibreDrop
 
+![LibreDrop](public/libredrop-social.png)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
 [![WebRTC](https://img.shields.io/badge/WebRTC-P2P-24d69a)](https://webrtc.org/)
 
-**LibreDrop** is an open-source, browser-to-browser file sharing web app built on WebRTC. Share files directly between devices — **1-to-1** or **1-to-many Broadcast** — with no login, no database, and no server-side file storage.
+Open-source file sharing from browser to browser. Send files between laptops, phones and tablets with no login, no app to install and no server-side file storage.
 
-**Live Demo:** [https://v0-libredrop-site.vercel.app/](https://v0-libredrop-site.vercel.app/)
-
----
+**Live demo:** https://v0-libredrop-site.vercel.app/
 
 ## Features
 
-- **Direct (1-to-1) (`/`)**: Connect two devices using a 6-character Share ID or QR code. Both sides can send and receive files after explicit **Allow / Decline** permission.
-- **1-to-Many Broadcast (`/broadcast`)**: Host a broadcast room using an isolated Broadcast ID (`libredrop-bc-*`). Multiple listeners can join in receive-only mode, and all connected devices see the live **Connected devices** list.
-- **Direct WebRTC + DTLS Encryption**: Files are sliced into **16 KB** chunks (`file.slice()`), streamed with **1 MB** `bufferedAmount` backpressure, and encrypted in transit via WebRTC DTLS.
-- **No Accounts, No Storage**: Zero cookies, zero databases, and zero file uploads to any server.
-- **Cross-Network Ready**: Includes built-in STUN/TURN support (`/api/ice`) and a one-command Cloudflare Quick Tunnel (`npm run dev`) for testing across different Wi-Fi or 4G/5G networks locally.
-- **Neobrutalist UI**: Responsive desktop sidebar and mobile navigation with visual SVG guides (`/guide`) and FAQ (`/faq`).
+- **Direct sharing (1-to-1):** connect with a 6-character Share ID or QR code and send both ways
+- **Broadcast (1-to-many):** send once to multiple receive-only listeners using a separate Broadcast ID
+- **Permission first:** every connection needs an Allow from the other side
+- **Live device list:** see who is connected to a broadcast
+- **Private by design:** no accounts, cookies or database; transfers are encrypted with WebRTC DTLS
+- **Works across networks:** STUN/TURN support for Wi-Fi and mobile data
+- **Responsive UI:** neobrutalist design for desktop and mobile, with a built-in guide and FAQ
 
----
+## How to use
 
-## Tech Stack
+### Direct sharing
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack, TypeScript)
-- **Styling & UI**: [Tailwind CSS v4](https://tailwindcss.com/), `shadcn` + Neobrutalism, `lucide-react`, `sonner`
-- **WebRTC & Signaling**: [PeerJS](https://peerjs.com/)
-- **Utilities**: `qrcode.react`, `react-dropzone`
+1. Open LibreDrop on both devices
+2. Enter the other device's Share ID (or scan its QR code) and request a connection
+3. The other side taps **Allow**
+4. Drop or select your files
 
----
+### Broadcast
 
-## Getting Started
+1. Open **Broadcast** and share your Broadcast ID
+2. Listeners choose **Join Broadcast** and enter the ID
+3. Allow each request
+4. Send files to everyone at once
 
-### Prerequisites
+> Keep the page open on all devices until the transfer finishes.
 
-- Node.js 20+
-- npm / pnpm
+## Tech stack
 
-### Development
+Next.js 16, TypeScript, Tailwind CSS v4, shadcn with neobrutalism styling, PeerJS (WebRTC), qrcode.react, react-dropzone
 
-- **With public HTTPS tunnel** (works across different Wi-Fi / 4G/5G networks):
-  ```bash
-  npm run dev
-  ```
-- **Local / same Wi-Fi only** (without Cloudflare tunnel):
-  ```bash
-  npm run dev:local
-  ```
+## Getting started
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Production Build
+Requires Node.js 20+.
 
 ```bash
-npm run build
-npm run start
+git clone https://github.com/sanjanarathnyke/libredrop.git
+cd libredrop
+npm install
+npm run dev:local
 ```
 
----
+Open http://localhost:3000.
 
-## Environment Variables (Optional)
+| Command | Purpose |
+|---|---|
+| `npm run dev:local` | Local development, same Wi-Fi |
+| `npm run dev` | Development with a public Cloudflare tunnel |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build |
 
-Copy `.env.example` to `.env.local` if you want to pin a custom public URL or add your own TURN relay credentials for strict mobile carrier NATs:
+## Configuration (optional)
 
-```env
-# Optional: Force a specific public site URL for QR codes & copied links
-# NEXT_PUBLIC_APP_URL=https://v0-libredrop-site.vercel.app
+Copy `.env.example` to `.env.local` to set a custom public URL (`NEXT_PUBLIC_APP_URL`) or your own TURN server (Cloudflare, Metered.ca or a static server) for strict networks.
 
-# Optional: Cloudflare Realtime TURN
-# CF_TURN_KEY_ID=
-# CF_TURN_API_TOKEN=
+## Privacy
 
-# Optional: Metered.ca TURN
-# METERED_DOMAIN=yourapp.metered.live
-# METERED_API_KEY=
-
-# Optional: Custom static TURN server
-# TURN_URLS=turn:turn.example.com:3478,turns:turn.example.com:443?transport=tcp
-# TURN_USERNAME=
-# TURN_CREDENTIAL=
-```
-
----
-
-## Project Structure
-
-```text
-app/
-  page.tsx              # Direct (1-to-1)
-  broadcast/page.tsx    # 1-to-Many Broadcast mode
-  guide/page.tsx        # Visual SVG guides
-  faq/page.tsx          # Frequently asked questions
-  privacy/page.tsx      # Privacy policy
-  terms/page.tsx        # Terms of use
-  api/ice/route.ts      # STUN/TURN ICE server configuration
-  api/lan-ip/route.ts   # Local LAN IP & tunnel URL detection
-components/
-  peer-provider.tsx     # Persistent WebRTC context across routes
-  share-box.tsx         # 1-to-1 connection & transfer UI
-  broadcast-box.tsx     # 1-to-Many broadcast UI
-  sidebar.tsx           # Responsive sidebar & mobile nav
-hooks/
-  use-peer.ts           # 1-to-1 WebRTC hook
-  use-broadcast.ts      # 1-to-Many WebRTC hook
-lib/
-  protocol.ts           # Message types, chunking & ID helpers
-```
-
----
+Files are never stored on a server. A signaling server helps devices find each other, and when a direct connection isn't possible, encrypted data passes through a TURN relay. See the Privacy Policy on the live site.
 
 ## Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.
+Issues and pull requests are welcome.
+
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit your changes
+4. Push and open a pull request
 
 ## License
 
-This project is open-source software licensed under the [MIT License](https://opensource.org/licenses/MIT).
+[MIT](https://opensource.org/licenses/MIT)
