@@ -8,7 +8,8 @@ export function Guide() {
           Guide
         </h1>
         <p className="text-sm text-foreground/75">
-          Two ways to share — pick 1-to-1 Direct or 1-to-Many Broadcast.
+          Two ways to share — pick 1-to-1 Direct or 1-to-Many Broadcast, or join
+          a broadcast by scanning its QR code.
         </p>
       </div>
 
@@ -101,6 +102,21 @@ export function Guide() {
               <p className="mt-0.5 text-foreground/70">
                 Receive-only for listeners.
               </p>
+            </div>
+          </div>
+
+          <div className="space-y-2 border-t-2 border-border pt-5">
+            <h3 className="text-base font-heading">Join by QR scan</h3>
+            <p className="text-sm text-foreground/70">
+              Share the invite link or QR code — each device scans it, the host
+              taps Allow, and everyone receives files together.
+            </p>
+            <div className="overflow-hidden rounded-base border-2 border-border bg-[#dff7ec] p-3 shadow-shadow">
+              <img
+                src="/scan-guide-animated.svg"
+                alt="Four steps to join a broadcast by scanning a QR code"
+                className="h-auto w-full object-contain"
+              />
             </div>
           </div>
         </CardContent>
