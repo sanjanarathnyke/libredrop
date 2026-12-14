@@ -69,7 +69,7 @@ Open http://localhost:3000.
 - **Broadcast:** one host sends files to many connected listeners in receive-only mode.
 - **Lobby:** an invite-only room where the host approves each member once, and everyone can send files and notes to everyone else.
 
-Lobby members connect directly to each other in a mesh, so every member can see the others' public IP addresses. Only invite people you trust. The lobby and its activity feed disappear when the host ends it.
+Lobby members connect directly to each other in a mesh, so only invite people you trust. The lobby and its activity feed disappear when the host ends it.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
