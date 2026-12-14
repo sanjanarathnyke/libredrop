@@ -1,5 +1,4 @@
 import { connection } from "next/server";
-import { hasValidTurnstileSession } from "@/lib/turnstile";
 
 const DEFAULT_STUN_SERVERS: RTCIceServer[] = [
   { urls: "stun:stun.cloudflare.com:3478" },
@@ -88,15 +87,6 @@ function getStaticTurn(): RTCIceServer[] | null {
 
 export async function GET() {
   await connection();
-
-  // TURN credentials are the expensive part of this app: only hand them to
-  // browsers that passed the Turnstile check (skipped when Turnstile is unset).
-  if (!(await hasValidTurnstileSession())) {
-    return Response.json(
-      { error: "Turnstile verification required.", iceServers: [], hasTurn: false },
-      { status: 403 }
-    );
-  }
 
   const cfTurn = await fetchCloudflareTurn();
   if (cfTurn && cfTurn.length > 0) {

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { PeerProvider } from "@/components/peer-provider";
@@ -32,17 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-background text-foreground font-base"
       >
-        <Suspense
-          fallback={
-            <div className="flex min-h-screen w-full flex-1 items-center justify-center bg-background px-5 py-12">
-              <div className="w-full max-w-md rounded-base border-2 border-border bg-secondary-background p-8 text-center shadow-shadow">
-                Preparing session…
-              </div>
-            </div>
-          }
-        >
-          <PeerProvider>{children}</PeerProvider>
-        </Suspense>
+        <PeerProvider>{children}</PeerProvider>
         <Toaster position="top-center" />
       </body>
     </html>

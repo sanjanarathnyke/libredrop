@@ -75,20 +75,6 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 Copy `.env.example` to `.env.local` to set a custom public URL (`NEXT_PUBLIC_APP_URL`) or your own TURN server (Cloudflare, Metered.ca or a static server) for strict networks.
 
-### Bot protection (Cloudflare Turnstile)
-
-Public deployments can require a one-time human check before any transfer page starts a PeerJS connection. The Turnstile session is exchanged for a signed, httpOnly cookie that also gates `/api/ice` (which hands out TURN credentials).
-
-1. Create a Turnstile widget in the Cloudflare dashboard and add your domains (e.g. `libredrop.vercel.app`, your custom domain, and `localhost` for development).
-2. Set the two environment variables (locally in `.env.local`, and in Vercel under Project → Settings → Environment Variables):
-
-   | Variable | Where | Example |
-   |---|---|---|
-   | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public (shipped to the browser) | `0x4AAA...` |
-   | `TURNSTILE_SECRET_KEY` | Server only — mark as Sensitive | `0x4AAA...` |
-
-3. Redeploy. `NEXT_PUBLIC_*` values are inlined at build time, so changing the site key requires a new deployment. If either key is missing, the challenge is skipped and the app behaves as before.
-
 ## Privacy
 
 Files are never stored on a server. A signaling server helps devices find each other, and when a direct connection isn't possible, encrypted data passes through a TURN relay. See the Privacy Policy on the live site.
