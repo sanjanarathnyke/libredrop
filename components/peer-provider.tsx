@@ -1,8 +1,10 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { usePeer } from "@/hooks/use-peer";
 import { useBroadcast } from "@/hooks/use-broadcast";
+import { TurnstileGate } from "@/components/turnstile-gate";
 
 type PeerContextValue = ReturnType<typeof usePeer>;
 type BroadcastContextValue = ReturnType<typeof useBroadcast>;
@@ -10,7 +12,17 @@ type BroadcastContextValue = ReturnType<typeof useBroadcast>;
 const PeerContext = createContext<PeerContextValue | null>(null);
 const BroadcastContext = createContext<BroadcastContextValue | null>(null);
 
-export function PeerProvider({ children }: { children: ReactNode }) {
+// Static, informational pages never open a PeerJS connection, so they are not
+// gated. Everything else (/, /lobby, /broadcast, /CODE) is a transfer page.
+const STATIC_ROUTES = ["/faq", "/guide", "/privacy", "/terms"];
+
+function isTransferRoute(pathname: string | null): boolean {
+  if (!pathname) return true;
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  return !STATIC_ROUTES.some((route) => clean === route || clean.startsWith(`${route}/`));
+}
+
+function PeerProviderInner({ children }: { children: ReactNode }) {
   const peer = usePeer();
   const broadcast = useBroadcast();
 
@@ -20,6 +32,20 @@ export function PeerProvider({ children }: { children: ReactNode }) {
         {children}
       </BroadcastContext.Provider>
     </PeerContext.Provider>
+  );
+}
+
+export function PeerProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
+  if (!isTransferRoute(pathname)) {
+    return <>{children}</>;
+  }
+
+  return (
+    <TurnstileGate>
+      <PeerProviderInner>{children}</PeerProviderInner>
+    </TurnstileGate>
   );
 }
 
@@ -38,4 +64,3 @@ export function useBroadcastContext(): BroadcastContextValue {
   }
   return ctx;
 }
-
